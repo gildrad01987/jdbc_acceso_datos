@@ -17,7 +17,7 @@ public class Home extends javax.swing.JFrame {
      */
     public Home() {
         initComponents();
-        System.out.println("");
+        System.out.println("saludos    ");
     }
 
     /**
