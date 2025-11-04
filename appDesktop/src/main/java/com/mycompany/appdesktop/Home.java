@@ -4,6 +4,8 @@
  */
 package com.mycompany.appdesktop;
 
+import com.formdev.flatlaf.FlatDarculaLaf;
+import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatIntelliJLaf;
 import com.formdev.flatlaf.FlatLightLaf;
 import javax.swing.JPanel;
@@ -147,7 +149,21 @@ public class Home extends javax.swing.JFrame {
 //        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
 //            logger.log(java.util.logging.Level.SEVERE, null, ex);
 //        }
-        FlatIntelliJLaf.setup();
+        FlatDarculaLaf.setup();
+        /*
+        aqui estan los temas disponibles >>> --------------
+                                                           |
+                                                           |
+                FlatLaf Light (clase com.formdev.flatlaf.FlatLightLaf)
+        FlatLaf Oscuro (clase com.formdev.flatlaf.FlatDarkLaf)
+        FlatLaf IntelliJ (basado en FlatLaf Light) se parece al tema de IntelliJ IDEA 2019.2+ (clase com.formdev.flatlaf.FlatIntelliJLaf).
+        FlatLaf Darcula (basado en FlatLaf Dark) se parece al tema Darcula de IntelliJ IDEA 2019.2+ (clase com.formdev.flatlaf.FlatDarculaLaf).
+        FlatLaf macOS Light desde la versión 3 (clase com.formdev.flatlaf.themes.FlatMacLightLaf)
+        FlatLaf macOS Oscuro desde la versión 3 (clase com.formdev.flatlaf.themes.FlatMacDarkLaf)
+
+                */
+        
+        
         //</editor-fold>
 
         /* Create and display the form */
