@@ -4,6 +4,8 @@
  */
 package com.mycompany.appdesktop;
 
+import javax.swing.JPanel;
+
 /**
  *
  * @author MEDAC
@@ -17,7 +19,10 @@ public class Home extends javax.swing.JFrame {
      */
     public Home() {
         initComponents();
-        System.out.println("saludos    ");
+        setLocationRelativeTo(null);
+        setExtendedState(MAXIMIZED_BOTH);
+        
+        
     }
 
     /**
@@ -29,40 +34,96 @@ public class Home extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        javax.swing.JPanel panelHome = new javax.swing.JPanel();
+        javax.swing.JPanel panelMenu = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
+        jButton1 = new javax.swing.JButton();
+        jButton2 = new javax.swing.JButton();
+        jButton3 = new javax.swing.JButton();
+        jButton4 = new javax.swing.JButton();
+        jButton5 = new javax.swing.JButton();
+        jButton6 = new javax.swing.JButton();
+        jButton7 = new javax.swing.JButton();
+        panelContenido = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jLabel1.setText("jLabel1");
+        panelHome.setLayout(new java.awt.BorderLayout());
 
-        jLabel2.setText("jLabel2");
+        panelMenu.setLayout(new java.awt.GridLayout(10, 1, 10, 1));
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel1.setText("My App");
+        panelMenu.add(jLabel1);
+
+        jButton1.setText("Inventario");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
+        panelMenu.add(jButton1);
+
+        jButton2.setText("Ventas");
+        jButton2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton2ActionPerformed(evt);
+            }
+        });
+        panelMenu.add(jButton2);
+
+        jButton3.setText("jButton3");
+        panelMenu.add(jButton3);
+
+        jButton4.setText("jButton4");
+        panelMenu.add(jButton4);
+
+        jButton5.setText("jButton5");
+        panelMenu.add(jButton5);
+
+        jButton6.setText("jButton6");
+        panelMenu.add(jButton6);
+
+        jButton7.setText("jButton7");
+        panelMenu.add(jButton7);
+
+        panelHome.add(panelMenu, java.awt.BorderLayout.LINE_START);
+
+        panelContenido.setLayout(new java.awt.GridLayout(1, 1));
+        panelHome.add(panelContenido, java.awt.BorderLayout.CENTER);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(96, 96, 96)
-                .addComponent(jLabel1)
-                .addContainerGap(266, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jLabel2)
-                .addGap(127, 127, 127))
+            .addComponent(panelHome, javax.swing.GroupLayout.DEFAULT_SIZE, 146, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(80, 80, 80)
-                .addComponent(jLabel1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel2)
-                .addContainerGap(178, Short.MAX_VALUE))
+            .addComponent(panelHome, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        
+        sustituirPanel(new PanelInventario());
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        // TODO add your handling code here:
+        sustituirPanel(new PanelVentas());
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void sustituirPanel(JPanel wPanel) {
+        // TODO add your handling code here:
+        panelContenido.removeAll();
+        panelContenido.add(wPanel);
+        panelContenido.revalidate();
+        panelContenido.repaint();
+    }
 
     /**
      * @param args the command line arguments
@@ -90,7 +151,14 @@ public class Home extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButton3;
+    private javax.swing.JButton jButton4;
+    private javax.swing.JButton jButton5;
+    private javax.swing.JButton jButton6;
+    private javax.swing.JButton jButton7;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
+    private javax.swing.JPanel panelContenido;
     // End of variables declaration//GEN-END:variables
 }
