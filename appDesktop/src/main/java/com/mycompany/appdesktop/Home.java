@@ -9,6 +9,7 @@ import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatIntelliJLaf;
 import com.formdev.flatlaf.FlatLightLaf;
 import javax.swing.JPanel;
+import javax.swing.plaf.ButtonUI;
 
 /**
  *
@@ -42,9 +43,9 @@ public class Home extends javax.swing.JFrame {
         javax.swing.JPanel panelHome = new javax.swing.JPanel();
         javax.swing.JPanel panelMenu = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
+        btnInventario = new javax.swing.JButton();
+        btnVentas = new javax.swing.JButton();
+        btnClientes = new javax.swing.JButton();
         jButton4 = new javax.swing.JButton();
         jButton5 = new javax.swing.JButton();
         jButton6 = new javax.swing.JButton();
@@ -55,6 +56,9 @@ public class Home extends javax.swing.JFrame {
 
         panelHome.setLayout(new java.awt.BorderLayout());
 
+        panelMenu.setBackground(new java.awt.Color(255, 255, 255));
+        panelMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(3, 3, 3, 3));
+        panelMenu.setPreferredSize(new java.awt.Dimension(150, 335));
         panelMenu.setLayout(new java.awt.GridLayout(10, 1, 10, 1));
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
@@ -62,65 +66,109 @@ public class Home extends javax.swing.JFrame {
         jLabel1.setText("My App");
         panelMenu.add(jLabel1);
 
-        jButton1.setText("Inventario");
-        jButton1.addActionListener(new java.awt.event.ActionListener() {
+        btnInventario.setText("Inventario");
+        btnInventario.setBorder(javax.swing.BorderFactory.createEmptyBorder(2, 2, 2, 2));
+        btnInventario.setBorderPainted(false);
+        btnInventario.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnInventario.setIconTextGap(2);
+        btnInventario.setMargin(new java.awt.Insets(5, 8, 5, 8));
+        btnInventario.setMaximumSize(new java.awt.Dimension(61, 5));
+        btnInventario.setMinimumSize(new java.awt.Dimension(61, 5));
+        btnInventario.setPreferredSize(new java.awt.Dimension(61, 5));
+        btnInventario.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton1ActionPerformed(evt);
+                btnInventarioActionPerformed(evt);
             }
         });
-        panelMenu.add(jButton1);
+        panelMenu.add(btnInventario);
 
-        jButton2.setText("Ventas");
-        jButton2.addActionListener(new java.awt.event.ActionListener() {
+        btnVentas.setText("Ventas");
+        btnVentas.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        btnVentas.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnVentas.setIconTextGap(2);
+        btnVentas.setMargin(new java.awt.Insets(2, 2, 2, 2));
+        btnVentas.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton2ActionPerformed(evt);
+                btnVentasActionPerformed(evt);
             }
         });
-        panelMenu.add(jButton2);
+        panelMenu.add(btnVentas);
 
-        jButton3.setText("jButton3");
-        panelMenu.add(jButton3);
+        btnClientes.setText("Clientes");
+        btnClientes.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        btnClientes.setBorderPainted(false);
+        btnClientes.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnClientes.setIconTextGap(2);
+        btnClientes.setMargin(new java.awt.Insets(2, 2, 2, 2));
+        btnClientes.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnClientesActionPerformed(evt);
+            }
+        });
+        panelMenu.add(btnClientes);
 
         jButton4.setText("jButton4");
+        jButton4.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        jButton4.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jButton4.setIconTextGap(2);
+        jButton4.setMargin(new java.awt.Insets(2, 2, 2, 2));
         panelMenu.add(jButton4);
 
         jButton5.setText("jButton5");
+        jButton5.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        jButton5.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jButton5.setIconTextGap(2);
+        jButton5.setMargin(new java.awt.Insets(2, 2, 2, 2));
         panelMenu.add(jButton5);
 
         jButton6.setText("jButton6");
+        jButton6.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        jButton6.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jButton6.setIconTextGap(2);
+        jButton6.setMargin(new java.awt.Insets(2, 2, 2, 2));
         panelMenu.add(jButton6);
 
         jButton7.setText("jButton7");
+        jButton7.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        jButton7.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jButton7.setIconTextGap(2);
+        jButton7.setMargin(new java.awt.Insets(2, 2, 2, 2));
         panelMenu.add(jButton7);
 
         panelHome.add(panelMenu, java.awt.BorderLayout.LINE_START);
 
-        panelContenido.setLayout(new java.awt.GridLayout(1, 1));
+        panelContenido.setBackground(new java.awt.Color(247, 248, 245));
+        panelContenido.setLayout(new java.awt.BorderLayout());
         panelHome.add(panelContenido, java.awt.BorderLayout.CENTER);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(panelHome, javax.swing.GroupLayout.DEFAULT_SIZE, 146, Short.MAX_VALUE)
+            .addComponent(panelHome, javax.swing.GroupLayout.DEFAULT_SIZE, 852, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(panelHome, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(panelHome, javax.swing.GroupLayout.DEFAULT_SIZE, 446, Short.MAX_VALUE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void btnInventarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInventarioActionPerformed
         
         sustituirPanel(new PanelInventario());
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_btnInventarioActionPerformed
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+    private void btnVentasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVentasActionPerformed
         // TODO add your handling code here:
         sustituirPanel(pnlVentas);
-    }//GEN-LAST:event_jButton2ActionPerformed
+    }//GEN-LAST:event_btnVentasActionPerformed
+
+    private void btnClientesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClientesActionPerformed
+        // TODO add your handling code here:
+        sustituirPanel(new GestionarClientes());
+    }//GEN-LAST:event_btnClientesActionPerformed
 
     private void sustituirPanel(JPanel wPanel) {
         // TODO add your handling code here:
@@ -149,7 +197,8 @@ public class Home extends javax.swing.JFrame {
 //        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
 //            logger.log(java.util.logging.Level.SEVERE, null, ex);
 //        }
-        FlatDarculaLaf.setup();
+        FlatIntelliJLaf.setup();
+        
         /*
         aqui estan los temas disponibles >>> --------------
                                                            |
@@ -171,9 +220,9 @@ public class Home extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
+    private javax.swing.JButton btnClientes;
+    private javax.swing.JButton btnInventario;
+    private javax.swing.JButton btnVentas;
     private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
     private javax.swing.JButton jButton6;
