@@ -297,7 +297,7 @@ public class Home extends javax.swing.JFrame {
     private void btnClientesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClientesActionPerformed
         // TODO add your handling code here:
         
-        sustituirPanel(new GestionarClientes("Gestionar Clientes","Aqui se podra Ver Actualizar, Crear y Modificar los clientes", "Clientes",GoogleMaterialDesignIcons.CONTROL_POINT));
+        sustituirPanel(new PanelGestionar("Gestionar Clientes","Aqui se podra Ver Actualizar, Crear y Modificar los clientes", "Clientes",GoogleMaterialDesignIcons.CONTROL_POINT));
     }//GEN-LAST:event_btnClientesActionPerformed
 
     private void sustituirPanel(JPanel wPanel) {

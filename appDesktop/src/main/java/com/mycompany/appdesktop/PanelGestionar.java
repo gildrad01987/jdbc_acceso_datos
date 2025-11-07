@@ -13,12 +13,12 @@ import jiconfont.swing.IconFontSwing;
  *
  * @author MEDAC
  */
-public class GestionarClientes extends javax.swing.JPanel {
+public class PanelGestionar extends javax.swing.JPanel {
 
     /**
      * Creates new form GestionarClientes
      */
-    public GestionarClientes(String pTituloPantalla, String pDescripcion, String pClase, GoogleMaterialDesignIcons pIcono) {
+    public PanelGestionar(String pTituloPantalla, String pDescripcion, String pClase, GoogleMaterialDesignIcons pIcono) {
         initComponents();
         lblTituloPantalla.setText(pTituloPantalla+ " "+pClase);
         lblDescripcionPanel.setText(pDescripcion);
