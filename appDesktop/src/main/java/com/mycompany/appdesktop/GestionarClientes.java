@@ -4,6 +4,11 @@
  */
 package com.mycompany.appdesktop;
 
+import java.awt.Color;
+import javax.swing.Icon;
+import jiconfont.icons.google_material_design_icons.GoogleMaterialDesignIcons;
+import jiconfont.swing.IconFontSwing;
+
 /**
  *
  * @author MEDAC
@@ -13,8 +18,14 @@ public class GestionarClientes extends javax.swing.JPanel {
     /**
      * Creates new form GestionarClientes
      */
-    public GestionarClientes() {
+    public GestionarClientes(String pTituloPantalla, String pDescripcion, String pClase, GoogleMaterialDesignIcons pIcono) {
         initComponents();
+        lblTituloPantalla.setText(pTituloPantalla+ " "+pClase);
+        lblDescripcionPanel.setText(pDescripcion);
+        Icon icofactura= IconFontSwing.buildIcon(pIcono,20,Color.BLACK);
+        btnCrear.setIcon(icofactura);
+        
+        
         
     }
 
@@ -28,64 +39,104 @@ public class GestionarClientes extends javax.swing.JPanel {
     private void initComponents() {
 
         panelCabecera = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
-        jLabel2 = new javax.swing.JLabel();
+        lblTituloPantalla = new javax.swing.JLabel();
+        btnCrear = new javax.swing.JButton();
+        lblDescripcionPanel = new javax.swing.JLabel();
         javax.swing.JPanel panelCuerpo = new javax.swing.JPanel();
         txtBusqueda = new javax.swing.JTextField();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        javax.swing.JTable tblContenido = new javax.swing.JTable();
         btnBuscar = new javax.swing.JButton();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
 
         setBackground(new java.awt.Color(247, 248, 245));
+        setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
         setLayout(new java.awt.BorderLayout());
 
         panelCabecera.setBackground(new java.awt.Color(247, 248, 245));
-        panelCabecera.setLayout(new java.awt.GridLayout(2, 2));
 
-        jLabel1.setBackground(new java.awt.Color(247, 248, 245));
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel1.setText("Titulo de Pantalla");
-        jLabel1.setToolTipText("");
-        jLabel1.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        panelCabecera.add(jLabel1);
+        lblTituloPantalla.setBackground(new java.awt.Color(247, 248, 245));
+        lblTituloPantalla.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        lblTituloPantalla.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTituloPantalla.setText("Titulo de Pantalla");
+        lblTituloPantalla.setToolTipText("");
+        lblTituloPantalla.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
 
-        jButton1.setText("+ Crear");
-        panelCabecera.add(jButton1);
+        btnCrear.setBackground(new java.awt.Color(219, 244, 192));
+        btnCrear.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        btnCrear.setText("Crear");
+        btnCrear.setPreferredSize(new java.awt.Dimension(200, 100));
 
-        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel2.setText("Descripción de Pantalla");
-        jLabel2.setToolTipText("");
-        jLabel2.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        panelCabecera.add(jLabel2);
+        lblDescripcionPanel.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblDescripcionPanel.setText("jLabel1");
+
+        javax.swing.GroupLayout panelCabeceraLayout = new javax.swing.GroupLayout(panelCabecera);
+        panelCabecera.setLayout(panelCabeceraLayout);
+        panelCabeceraLayout.setHorizontalGroup(
+            panelCabeceraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(panelCabeceraLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(panelCabeceraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(panelCabeceraLayout.createSequentialGroup()
+                        .addComponent(lblTituloPantalla)
+                        .addGap(0, 689, Short.MAX_VALUE))
+                    .addGroup(panelCabeceraLayout.createSequentialGroup()
+                        .addComponent(lblDescripcionPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnCrear, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap())
+        );
+        panelCabeceraLayout.setVerticalGroup(
+            panelCabeceraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(panelCabeceraLayout.createSequentialGroup()
+                .addGroup(panelCabeceraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(panelCabeceraLayout.createSequentialGroup()
+                        .addComponent(lblTituloPantalla)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(lblDescripcionPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, panelCabeceraLayout.createSequentialGroup()
+                        .addGap(50, 50, 50)
+                        .addComponent(btnCrear, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)))
+                .addContainerGap(23, Short.MAX_VALUE))
+        );
 
         add(panelCabecera, java.awt.BorderLayout.PAGE_START);
 
         panelCuerpo.setBackground(new java.awt.Color(247, 248, 245));
 
-        tblContenido.setModel(new javax.swing.table.DefaultTableModel(
+        txtBusqueda.setMaximumSize(null);
+        txtBusqueda.setPreferredSize(new java.awt.Dimension(64, 30));
+
+        btnBuscar.setBackground(new java.awt.Color(219, 244, 192));
+        btnBuscar.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnBuscar.setText("Buscar");
+        btnBuscar.setPreferredSize(new java.awt.Dimension(72, 30));
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {}
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
             },
             new String [] {
-
+                "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        jScrollPane1.setViewportView(tblContenido);
-
-        btnBuscar.setText("Buscar");
+        jScrollPane2.setViewportView(jTable1);
 
         javax.swing.GroupLayout panelCuerpoLayout = new javax.swing.GroupLayout(panelCuerpo);
         panelCuerpo.setLayout(panelCuerpoLayout);
         panelCuerpoLayout.setHorizontalGroup(
             panelCuerpoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING)
             .addGroup(panelCuerpoLayout.createSequentialGroup()
-                .addComponent(txtBusqueda, javax.swing.GroupLayout.PREFERRED_SIZE, 584, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
+                .addContainerGap()
+                .addGroup(panelCuerpoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(panelCuerpoLayout.createSequentialGroup()
+                        .addComponent(txtBusqueda, javax.swing.GroupLayout.PREFERRED_SIZE, 841, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnBuscar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 984, Short.MAX_VALUE))
+                .addContainerGap())
         );
         panelCuerpoLayout.setVerticalGroup(
             panelCuerpoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -93,10 +144,10 @@ public class GestionarClientes extends javax.swing.JPanel {
                 .addContainerGap()
                 .addGroup(panelCuerpoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtBusqueda, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnBuscar))
+                    .addComponent(btnBuscar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 402, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(31, Short.MAX_VALUE))
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         add(panelCuerpo, java.awt.BorderLayout.CENTER);
@@ -105,10 +156,11 @@ public class GestionarClientes extends javax.swing.JPanel {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBuscar;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JButton btnCrear;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JTable jTable1;
+    private javax.swing.JLabel lblDescripcionPanel;
+    private javax.swing.JLabel lblTituloPantalla;
     private javax.swing.JPanel panelCabecera;
     private javax.swing.JTextField txtBusqueda;
     // End of variables declaration//GEN-END:variables
