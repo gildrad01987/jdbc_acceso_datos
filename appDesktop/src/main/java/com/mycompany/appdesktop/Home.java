@@ -4,17 +4,17 @@
  */
 package com.mycompany.appdesktop;
 
-import com.formdev.flatlaf.FlatDarculaLaf;
-import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatIntelliJLaf;
 import com.formdev.flatlaf.FlatLightLaf;
 import java.awt.Color;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Timer;
+import java.util.TimerTask;
 import javax.swing.Icon;
 import javax.swing.JPanel;
-import javax.swing.plaf.ButtonUI;
 import jiconfont.icons.google_material_design_icons.GoogleMaterialDesignIcons;
 import jiconfont.swing.IconFontSwing;
-import org.w3c.dom.css.RGBColor;
 
 /**
  *
@@ -29,23 +29,35 @@ public class Home extends javax.swing.JFrame {
      * Creates new form Home
      */
     public Home() {
+        
         IconFontSwing .register ( GoogleMaterialDesignIcons .getIconFont () ) ;
         initComponents();
         setLocationRelativeTo(null);
         setExtendedState(MAXIMIZED_BOTH);
+        asignarIconos();
+        
+        actualizaFecha();
         
         
-        Icon icofactura= IconFontSwing.buildIcon(GoogleMaterialDesignIcons.EURO_SYMBOL,15,Color.BLACK);
-        Icon icoVenta= IconFontSwing.buildIcon(GoogleMaterialDesignIcons.ADD_SHOPPING_CART,15, Color.BLACK);
-        Icon icoProdu= IconFontSwing.buildIcon(GoogleMaterialDesignIcons.ARCHIVE,15, Color.BLACK);
-        Icon icoClie= IconFontSwing.buildIcon(GoogleMaterialDesignIcons.PEOPLE,15, Color.BLACK);
-        Icon icoInfor= IconFontSwing.buildIcon(GoogleMaterialDesignIcons.SHOW_CHART,15, Color.BLACK);
-        Icon icoInven= IconFontSwing.buildIcon(GoogleMaterialDesignIcons.FORMAT_LIST_BULLETED,15, Color.BLACK);
-        Icon icoEmplea= IconFontSwing.buildIcon(GoogleMaterialDesignIcons.PERSON_PIN,15, Color.BLACK);
-        Icon icoProvee= IconFontSwing.buildIcon(GoogleMaterialDesignIcons.WHATSHOT,15, Color.BLACK);
-        Icon icoPedido= IconFontSwing.buildIcon(GoogleMaterialDesignIcons.WORK,15, Color.BLACK);
-        Icon icoPromcion= IconFontSwing.buildIcon(GoogleMaterialDesignIcons.MONEY_OFF,15, Color.BLACK);
-        Icon icoCategoria= IconFontSwing.buildIcon(GoogleMaterialDesignIcons.FOLDER_OPEN,15, Color.BLACK);
+        
+    }
+
+    private void asignarIconos() {
+        int tamanio=30;
+        
+        //COLOR VERDE CLARO: 219,244,192
+        
+        Icon icofactura= IconFontSwing.buildIcon(GoogleMaterialDesignIcons.EURO_SYMBOL,tamanio,Color.BLACK);
+        Icon icoVenta= IconFontSwing.buildIcon(GoogleMaterialDesignIcons.ADD_SHOPPING_CART,tamanio, Color.BLACK);
+        Icon icoProdu= IconFontSwing.buildIcon(GoogleMaterialDesignIcons.ARCHIVE,tamanio, Color.BLACK);
+        Icon icoClie= IconFontSwing.buildIcon(GoogleMaterialDesignIcons.PEOPLE,tamanio, Color.BLACK);
+        Icon icoInfor= IconFontSwing.buildIcon(GoogleMaterialDesignIcons.SHOW_CHART,tamanio, Color.BLACK);
+        Icon icoInven= IconFontSwing.buildIcon(GoogleMaterialDesignIcons.FORMAT_LIST_BULLETED,tamanio, Color.BLACK);
+        Icon icoEmplea= IconFontSwing.buildIcon(GoogleMaterialDesignIcons.PERSON_PIN,tamanio, Color.BLACK);
+        Icon icoProvee= IconFontSwing.buildIcon(GoogleMaterialDesignIcons.WHATSHOT,tamanio, Color.BLACK);
+        Icon icoPedido= IconFontSwing.buildIcon(GoogleMaterialDesignIcons.WORK,tamanio, Color.BLACK);
+        Icon icoPromcion= IconFontSwing.buildIcon(GoogleMaterialDesignIcons.MONEY_OFF,tamanio, Color.BLACK);
+        Icon icoCategoria= IconFontSwing.buildIcon(GoogleMaterialDesignIcons.FOLDER_OPEN,tamanio, Color.BLACK);
         
         btnFacturas.setIcon(icofactura);
         btnVentas.setIcon(icoVenta);
@@ -58,9 +70,6 @@ public class Home extends javax.swing.JFrame {
         btnPedidos.setIcon(icoPedido);
         btnPromociones.setIcon(icoPromcion);
         btnCategorias.setIcon(icoCategoria);
-        
-        
-        
     }
 
     /**
@@ -75,12 +84,16 @@ public class Home extends javax.swing.JFrame {
         javax.swing.JPanel panelHome = new javax.swing.JPanel();
         panelContenido = new javax.swing.JPanel();
         javax.swing.JPanel panelMenu = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
+        cabeceraMenu = new javax.swing.JPanel();
+        logoMenu = new javax.swing.JLabel();
+        panelUsuarioFecha = new javax.swing.JPanel();
+        javax.swing.JLabel lblUsuario = new javax.swing.JLabel();
+        lblNow = new javax.swing.JLabel();
         btnInventario = new javax.swing.JButton();
-        btnVentas = new javax.swing.JButton();
         btnClientes = new javax.swing.JButton();
         btnFacturas = new javax.swing.JButton();
         btnProductos = new javax.swing.JButton();
+        btnVentas = new javax.swing.JButton();
         btnEmpleados = new javax.swing.JButton();
         btnProveedores = new javax.swing.JButton();
         btnInformes = new javax.swing.JButton();
@@ -94,18 +107,50 @@ public class Home extends javax.swing.JFrame {
 
         panelContenido.setBackground(new java.awt.Color(247, 248, 245));
         panelContenido.setLayout(new java.awt.BorderLayout());
+        panelHome.add(panelContenido, java.awt.BorderLayout.CENTER);
 
         panelMenu.setBackground(new java.awt.Color(255, 255, 255));
-        panelMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(3, 3, 3, 3));
-        panelMenu.setPreferredSize(new java.awt.Dimension(150, 335));
-        panelMenu.setLayout(new java.awt.GridLayout(15, 1, 10, 1));
+        panelMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        panelMenu.setPreferredSize(new java.awt.Dimension(200, 300));
+        java.awt.FlowLayout flowLayout1 = new java.awt.FlowLayout(java.awt.FlowLayout.LEFT);
+        flowLayout1.setAlignOnBaseline(true);
+        panelMenu.setLayout(flowLayout1);
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel1.setText("My App");
-        panelMenu.add(jLabel1);
+        cabeceraMenu.setBackground(new java.awt.Color(255, 255, 255));
+        cabeceraMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(3, 3, 3, 3));
+        cabeceraMenu.setPreferredSize(new java.awt.Dimension(194, 70));
+        cabeceraMenu.setLayout(new java.awt.GridLayout(1, 2));
 
-        btnInventario.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        logoMenu.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        logoMenu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/logoCheckabite_60px.png"))); // NOI18N
+        logoMenu.setMaximumSize(new java.awt.Dimension(300, 600));
+        logoMenu.setMinimumSize(new java.awt.Dimension(300, 600));
+        logoMenu.setPreferredSize(null);
+        cabeceraMenu.add(logoMenu);
+
+        panelUsuarioFecha.setLayout(new java.awt.GridLayout(2, 1));
+
+        lblUsuario.setBackground(new java.awt.Color(255, 255, 255));
+        lblUsuario.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblUsuario.setText("Usuario");
+        lblUsuario.setVerticalAlignment(javax.swing.SwingConstants.BOTTOM);
+        lblUsuario.setOpaque(true);
+        lblUsuario.setPreferredSize(new java.awt.Dimension(90, 40));
+        panelUsuarioFecha.add(lblUsuario);
+
+        lblNow.setBackground(new java.awt.Color(255, 255, 255));
+        lblNow.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
+        lblNow.setText("fecha y hora");
+        lblNow.setVerticalAlignment(javax.swing.SwingConstants.BOTTOM);
+        lblNow.setOpaque(true);
+        lblNow.setPreferredSize(new java.awt.Dimension(90, 40));
+        panelUsuarioFecha.add(lblNow);
+
+        cabeceraMenu.add(panelUsuarioFecha);
+
+        panelMenu.add(cabeceraMenu);
+
+        btnInventario.setFont(new java.awt.Font("Yu Gothic Medium", 1, 18)); // NOI18N
         btnInventario.setText("Inventario");
         btnInventario.setBorder(javax.swing.BorderFactory.createEmptyBorder(2, 2, 2, 2));
         btnInventario.setBorderPainted(false);
@@ -114,7 +159,7 @@ public class Home extends javax.swing.JFrame {
         btnInventario.setMargin(new java.awt.Insets(3, 3, 3, 3));
         btnInventario.setMaximumSize(new java.awt.Dimension(61, 5));
         btnInventario.setMinimumSize(new java.awt.Dimension(61, 5));
-        btnInventario.setPreferredSize(new java.awt.Dimension(61, 5));
+        btnInventario.setPreferredSize(new java.awt.Dimension(200, 50));
         btnInventario.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnInventarioActionPerformed(evt);
@@ -122,26 +167,14 @@ public class Home extends javax.swing.JFrame {
         });
         panelMenu.add(btnInventario);
 
-        btnVentas.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        btnVentas.setText("Ventas");
-        btnVentas.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        btnVentas.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        btnVentas.setIconTextGap(5);
-        btnVentas.setMargin(new java.awt.Insets(3, 3, 3, 3));
-        btnVentas.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnVentasActionPerformed(evt);
-            }
-        });
-        panelMenu.add(btnVentas);
-
-        btnClientes.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnClientes.setFont(new java.awt.Font("Yu Gothic Medium", 1, 18)); // NOI18N
         btnClientes.setText("Clientes");
         btnClientes.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         btnClientes.setBorderPainted(false);
         btnClientes.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnClientes.setIconTextGap(5);
         btnClientes.setMargin(new java.awt.Insets(3, 3, 3, 3));
+        btnClientes.setPreferredSize(new java.awt.Dimension(200, 50));
         btnClientes.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnClientesActionPerformed(evt);
@@ -149,79 +182,99 @@ public class Home extends javax.swing.JFrame {
         });
         panelMenu.add(btnClientes);
 
-        btnFacturas.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnFacturas.setFont(new java.awt.Font("Yu Gothic Medium", 1, 18)); // NOI18N
         btnFacturas.setText("Facturación");
         btnFacturas.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         btnFacturas.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnFacturas.setIconTextGap(5);
         btnFacturas.setMargin(new java.awt.Insets(3, 3, 3, 3));
+        btnFacturas.setPreferredSize(new java.awt.Dimension(200, 50));
         panelMenu.add(btnFacturas);
 
-        btnProductos.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnProductos.setFont(new java.awt.Font("Yu Gothic Medium", 1, 18)); // NOI18N
         btnProductos.setText("Productos");
         btnProductos.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         btnProductos.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnProductos.setIconTextGap(5);
         btnProductos.setMargin(new java.awt.Insets(3, 3, 3, 3));
+        btnProductos.setPreferredSize(new java.awt.Dimension(200, 50));
         panelMenu.add(btnProductos);
 
-        btnEmpleados.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnVentas.setFont(new java.awt.Font("Yu Gothic Medium", 1, 18)); // NOI18N
+        btnVentas.setText("Ventas");
+        btnVentas.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        btnVentas.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnVentas.setIconTextGap(5);
+        btnVentas.setMargin(new java.awt.Insets(3, 3, 3, 3));
+        btnVentas.setPreferredSize(new java.awt.Dimension(200, 50));
+        btnVentas.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnVentasActionPerformed(evt);
+            }
+        });
+        panelMenu.add(btnVentas);
+
+        btnEmpleados.setFont(new java.awt.Font("Yu Gothic Medium", 1, 18)); // NOI18N
         btnEmpleados.setText("Empleados");
         btnEmpleados.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         btnEmpleados.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnEmpleados.setIconTextGap(5);
         btnEmpleados.setMargin(new java.awt.Insets(3, 3, 3, 3));
+        btnEmpleados.setPreferredSize(new java.awt.Dimension(200, 50));
         panelMenu.add(btnEmpleados);
 
-        btnProveedores.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnProveedores.setFont(new java.awt.Font("Yu Gothic Medium", 1, 18)); // NOI18N
         btnProveedores.setText("Proveedores");
         btnProveedores.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         btnProveedores.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnProveedores.setIconTextGap(5);
         btnProveedores.setMargin(new java.awt.Insets(3, 3, 3, 3));
+        btnProveedores.setPreferredSize(new java.awt.Dimension(200, 50));
         panelMenu.add(btnProveedores);
 
-        btnInformes.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnInformes.setFont(new java.awt.Font("Yu Gothic Medium", 1, 18)); // NOI18N
         btnInformes.setText("Informes");
         btnInformes.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         btnInformes.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnInformes.setIconTextGap(5);
         btnInformes.setMargin(new java.awt.Insets(3, 3, 3, 3));
+        btnInformes.setPreferredSize(new java.awt.Dimension(200, 50));
         panelMenu.add(btnInformes);
 
-        btnPedidos.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnPedidos.setFont(new java.awt.Font("Yu Gothic Medium", 1, 18)); // NOI18N
         btnPedidos.setText("Pedidos");
         btnPedidos.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         btnPedidos.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnPedidos.setIconTextGap(5);
         btnPedidos.setMargin(new java.awt.Insets(3, 3, 3, 3));
+        btnPedidos.setPreferredSize(new java.awt.Dimension(200, 50));
         panelMenu.add(btnPedidos);
 
-        btnPromociones.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnPromociones.setFont(new java.awt.Font("Yu Gothic Medium", 1, 18)); // NOI18N
         btnPromociones.setText("Promociones");
         btnPromociones.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         btnPromociones.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnPromociones.setIconTextGap(5);
         btnPromociones.setMargin(new java.awt.Insets(3, 3, 3, 3));
+        btnPromociones.setPreferredSize(new java.awt.Dimension(200, 50));
         panelMenu.add(btnPromociones);
 
-        btnCategorias.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnCategorias.setFont(new java.awt.Font("Yu Gothic Medium", 1, 18)); // NOI18N
         btnCategorias.setText("Categorias");
         btnCategorias.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         btnCategorias.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnCategorias.setIconTextGap(5);
         btnCategorias.setMargin(new java.awt.Insets(3, 3, 3, 3));
+        btnCategorias.setPreferredSize(new java.awt.Dimension(200, 50));
         panelMenu.add(btnCategorias);
 
-        panelContenido.add(panelMenu, java.awt.BorderLayout.LINE_START);
-
-        panelHome.add(panelContenido, java.awt.BorderLayout.CENTER);
+        panelHome.add(panelMenu, java.awt.BorderLayout.LINE_START);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(panelHome, javax.swing.GroupLayout.DEFAULT_SIZE, 852, Short.MAX_VALUE)
+            .addComponent(panelHome, javax.swing.GroupLayout.PREFERRED_SIZE, 852, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -292,6 +345,7 @@ public class Home extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
+        FlatLightLaf.setup();
         java.awt.EventQueue.invokeLater(() -> new Home().setVisible(true));
     }
 
@@ -307,7 +361,28 @@ public class Home extends javax.swing.JFrame {
     private javax.swing.JButton btnPromociones;
     private javax.swing.JButton btnProveedores;
     private javax.swing.JButton btnVentas;
-    private javax.swing.JLabel jLabel1;
+    private javax.swing.JPanel cabeceraMenu;
+    private javax.swing.JLabel lblNow;
+    private javax.swing.JLabel logoMenu;
     private javax.swing.JPanel panelContenido;
+    private javax.swing.JPanel panelUsuarioFecha;
     // End of variables declaration//GEN-END:variables
+
+    private void actualizaFecha() {
+        
+        
+        Timer t = new Timer();
+        TimerTask tt=new TimerTask() {
+            @Override
+            public void run() {
+                DateTimeFormatter dtf=DateTimeFormatter.ofPattern("YYYY/mm/dd hh:mm:ss");
+                LocalDateTime ldt= LocalDateTime.now();
+                ldt=LocalDateTime.now();
+                lblNow.setText(ldt.format(dtf));
+                
+                
+            }
+        };
+        t.schedule(tt, 1000, 1000);
+    }
 }
