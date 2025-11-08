@@ -18,10 +18,10 @@ public class PanelGestionar extends javax.swing.JPanel {
     /**
      * Creates new form GestionarClientes
      */
-    public PanelGestionar(String pTituloPantalla, String pDescripcion, String pClase, GoogleMaterialDesignIcons pIcono) {
+    public PanelGestionar( String pDescripcion, String pClase, GoogleMaterialDesignIcons pIcono) {
         initComponents();
-        lblTituloPantalla.setText(pTituloPantalla+ " "+pClase);
-        lblDescripcionPanel.setText(pDescripcion);
+        lblTituloPantalla.setText("Gestionar "+pClase+"s: ");
+        lblDescripcionPanel.setText(pDescripcion +" "+pClase+"s");
         Icon icofactura= IconFontSwing.buildIcon(pIcono,20,Color.BLACK);
         btnCrear.setIcon(icofactura);
         

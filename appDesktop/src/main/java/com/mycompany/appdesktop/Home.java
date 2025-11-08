@@ -35,7 +35,6 @@ public class Home extends javax.swing.JFrame {
         setLocationRelativeTo(null);
         setExtendedState(MAXIMIZED_BOTH);
         asignarIconos();
-        
         actualizaFecha();
         
         
@@ -221,6 +220,11 @@ public class Home extends javax.swing.JFrame {
         btnEmpleados.setIconTextGap(5);
         btnEmpleados.setMargin(new java.awt.Insets(3, 3, 3, 3));
         btnEmpleados.setPreferredSize(new java.awt.Dimension(200, 50));
+        btnEmpleados.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEmpleadosActionPerformed(evt);
+            }
+        });
         panelMenu.add(btnEmpleados);
 
         btnProveedores.setFont(new java.awt.Font("Yu Gothic Medium", 1, 18)); // NOI18N
@@ -230,6 +234,11 @@ public class Home extends javax.swing.JFrame {
         btnProveedores.setIconTextGap(5);
         btnProveedores.setMargin(new java.awt.Insets(3, 3, 3, 3));
         btnProveedores.setPreferredSize(new java.awt.Dimension(200, 50));
+        btnProveedores.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnProveedoresActionPerformed(evt);
+            }
+        });
         panelMenu.add(btnProveedores);
 
         btnInformes.setFont(new java.awt.Font("Yu Gothic Medium", 1, 18)); // NOI18N
@@ -248,6 +257,11 @@ public class Home extends javax.swing.JFrame {
         btnPedidos.setIconTextGap(5);
         btnPedidos.setMargin(new java.awt.Insets(3, 3, 3, 3));
         btnPedidos.setPreferredSize(new java.awt.Dimension(200, 50));
+        btnPedidos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnPedidosActionPerformed(evt);
+            }
+        });
         panelMenu.add(btnPedidos);
 
         btnPromociones.setFont(new java.awt.Font("Yu Gothic Medium", 1, 18)); // NOI18N
@@ -257,6 +271,11 @@ public class Home extends javax.swing.JFrame {
         btnPromociones.setIconTextGap(5);
         btnPromociones.setMargin(new java.awt.Insets(3, 3, 3, 3));
         btnPromociones.setPreferredSize(new java.awt.Dimension(200, 50));
+        btnPromociones.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnPromocionesActionPerformed(evt);
+            }
+        });
         panelMenu.add(btnPromociones);
 
         btnCategorias.setFont(new java.awt.Font("Yu Gothic Medium", 1, 18)); // NOI18N
@@ -266,6 +285,11 @@ public class Home extends javax.swing.JFrame {
         btnCategorias.setIconTextGap(5);
         btnCategorias.setMargin(new java.awt.Insets(3, 3, 3, 3));
         btnCategorias.setPreferredSize(new java.awt.Dimension(200, 50));
+        btnCategorias.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCategoriasActionPerformed(evt);
+            }
+        });
         panelMenu.add(btnCategorias);
 
         panelHome.add(panelMenu, java.awt.BorderLayout.LINE_START);
@@ -291,14 +315,39 @@ public class Home extends javax.swing.JFrame {
 
     private void btnVentasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVentasActionPerformed
         // TODO add your handling code here:
-        sustituirPanel(pnlVentas);
+        sustituirPanel(new PanelGestionar("Aqui se podra Ver Actualizar, Crear y Modificar las ventas realizadas", "Venta",GoogleMaterialDesignIcons.CONTROL_POINT));
     }//GEN-LAST:event_btnVentasActionPerformed
 
     private void btnClientesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClientesActionPerformed
         // TODO add your handling code here:
         
-        sustituirPanel(new PanelGestionar("Gestionar Clientes","Aqui se podra Ver Actualizar, Crear y Modificar los clientes", "Clientes",GoogleMaterialDesignIcons.CONTROL_POINT));
+        sustituirPanel(new PanelGestionar("Aqui se podra Ver Actualizar, Crear y Modificar los clientes", "Clientes",GoogleMaterialDesignIcons.CONTROL_POINT));
     }//GEN-LAST:event_btnClientesActionPerformed
+
+    private void btnEmpleadosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEmpleadosActionPerformed
+        // TODO add your handling code here:
+        sustituirPanel(new PanelGestionar("Aqui se podra Ver Actualizar, Crear y Modificar los ", "Empleado",GoogleMaterialDesignIcons.CONTROL_POINT));
+    }//GEN-LAST:event_btnEmpleadosActionPerformed
+
+    private void btnProveedoresActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProveedoresActionPerformed
+        // TODO add your handling code here:
+        sustituirPanel(new PanelGestionar("Aqui se podra Ver Actualizar, Crear y Modificar los ", "Proveedor",GoogleMaterialDesignIcons.CONTROL_POINT));
+    }//GEN-LAST:event_btnProveedoresActionPerformed
+
+    private void btnPedidosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPedidosActionPerformed
+        // TODO add your handling code here:
+        sustituirPanel(new PanelGestionar("Aqui se podra Ver Actualizar, Crear y Modificar los ", "Pedido",GoogleMaterialDesignIcons.CONTROL_POINT));
+    }//GEN-LAST:event_btnPedidosActionPerformed
+
+    private void btnPromocionesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPromocionesActionPerformed
+        // TODO add your handling code here:
+        sustituirPanel(new PanelGestionar("Aqui se podra Ver Actualizar, Crear y Modificar los ", "Promocion",GoogleMaterialDesignIcons.CONTROL_POINT));
+    }//GEN-LAST:event_btnPromocionesActionPerformed
+
+    private void btnCategoriasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCategoriasActionPerformed
+        // TODO add your handling code here:
+        sustituirPanel(new PanelGestionar("Aqui se podra Ver Actualizar, Crear y Modificar los ", "Categoria",GoogleMaterialDesignIcons.CONTROL_POINT));
+    }//GEN-LAST:event_btnCategoriasActionPerformed
 
     private void sustituirPanel(JPanel wPanel) {
         // TODO add your handling code here:
