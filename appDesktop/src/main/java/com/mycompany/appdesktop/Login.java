@@ -4,10 +4,12 @@
  */
 package com.mycompany.appdesktop;
 
+import com.formdev.flatlaf.FlatLightLaf;
 import java.awt.Color;
 import java.awt.Image;
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -23,8 +25,13 @@ public class Login extends javax.swing.JFrame {
     public Login() {
         initComponents();
         
-        
-        
+     
+    java.awt.EventQueue.invokeLater(() -> {
+    txtUsuario.setForeground(Color.GRAY);
+    pwdContrasenia.setForeground(Color.GRAY);
+
+    jPanel1.requestFocusInWindow();
+    });
         
         
         this.setLocationRelativeTo(null);
@@ -34,7 +41,7 @@ public class Login extends javax.swing.JFrame {
         ImageIcon iconoOriginal = new ImageIcon(getClass().getResource("/Logo.png"));
         Image imagen = iconoOriginal.getImage();
 
-        Image nuevaImagen = imagen.getScaledInstance(150, 150, Image.SCALE_SMOOTH);
+        Image nuevaImagen = imagen.getScaledInstance(195, 195, Image.SCALE_SMOOTH);
         ImageIcon iconoRedimensionado = new ImageIcon(nuevaImagen);
 
        lblLogo.setIcon(iconoRedimensionado);
@@ -80,7 +87,8 @@ public class Login extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(7, 0, 7, 0);
         jPanel1.add(lblLogo, gridBagConstraints);
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 52)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Trebuchet MS", 1, 52)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(0, 51, 51));
         jLabel1.setText("Check a Bite");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
@@ -98,10 +106,11 @@ public class Login extends javax.swing.JFrame {
         jPanel1.add(jLabel2, gridBagConstraints);
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel2.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 255, 255), 4, true));
+        jPanel2.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(204, 204, 204), 3, true));
         jPanel2.setLayout(new java.awt.GridBagLayout());
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 42)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Trebuchet MS", 1, 42)); // NOI18N
+        jLabel3.setForeground(new java.awt.Color(0, 51, 51));
         jLabel3.setText("Inicio de sesión");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -109,10 +118,10 @@ public class Login extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(39, 24, 39, 24);
         jPanel2.add(jLabel3, gridBagConstraints);
 
-        pwdContrasenia.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        pwdContrasenia.setFont(new java.awt.Font("Segoe UI", 0, 17)); // NOI18N
         pwdContrasenia.setForeground(new java.awt.Color(120, 120, 120));
         pwdContrasenia.setText("Contraseña");
-        pwdContrasenia.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(51, 51, 51), 2), javax.swing.BorderFactory.createEmptyBorder(1, 8, 1, 1)));
+        pwdContrasenia.setBorder(javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(51, 51, 51), 2, true), javax.swing.BorderFactory.createEmptyBorder(1, 8, 1, 1)));
         pwdContrasenia.setPreferredSize(new java.awt.Dimension(65, 50));
         pwdContrasenia.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusGained(java.awt.event.FocusEvent evt) {
@@ -130,11 +139,16 @@ public class Login extends javax.swing.JFrame {
         jPanel2.add(pwdContrasenia, gridBagConstraints);
 
         jButton1.setBackground(new java.awt.Color(153, 255, 102));
-        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jButton1.setFont(new java.awt.Font("Trebuchet MS", 1, 24)); // NOI18N
         jButton1.setForeground(new java.awt.Color(0, 51, 51));
         jButton1.setText("Iniciar Sesión");
-        jButton1.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        jButton1.setBorder(javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 0, true), javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1)));
         jButton1.setPreferredSize(new java.awt.Dimension(99, 50));
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 3;
@@ -142,7 +156,7 @@ public class Login extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(34, 24, 34, 24);
         jPanel2.add(jButton1, gridBagConstraints);
 
-        txtUsuario.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        txtUsuario.setFont(new java.awt.Font("Trebuchet MS", 0, 17)); // NOI18N
         txtUsuario.setForeground(new java.awt.Color(120, 120, 120));
         txtUsuario.setText("Usuario");
         txtUsuario.setBorder(javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(51, 51, 51), 2, true), javax.swing.BorderFactory.createEmptyBorder(1, 8, 1, 1)));
@@ -188,7 +202,7 @@ public class Login extends javax.swing.JFrame {
 
         if(txtUsuario.getText().equals("Usuario")){
             txtUsuario.setText("");
-            txtUsuario.setForeground(Color.black);
+            txtUsuario.setForeground(Color.BLACK);
             
         }
 
@@ -198,10 +212,11 @@ public class Login extends javax.swing.JFrame {
     private void txtUsuarioFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtUsuarioFocusLost
 
         if(txtUsuario.getText().isEmpty()){
-            
+                        
+            txtUsuario.setForeground(Color.GRAY);
+
             txtUsuario.setText("Usuario");
-            txtUsuario.setForeground(Color.gray);
-            
+   
         }
 
 
@@ -210,19 +225,49 @@ public class Login extends javax.swing.JFrame {
     private void pwdContraseniaFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_pwdContraseniaFocusGained
 
         
-        if(pwdContrasenia.getPassword().equals("")){
+        if(String.valueOf(pwdContrasenia.getPassword()).equals("Contraseña")){
             
             
-            
+                pwdContrasenia.setText("");
+                pwdContrasenia.setForeground(Color.black);
+
         } 
     }//GEN-LAST:event_pwdContraseniaFocusGained
 
     private void pwdContraseniaFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_pwdContraseniaFocusLost
 
-        
+              if(String.valueOf(pwdContrasenia.getPassword()).isEmpty()){
+            pwdContrasenia.setForeground(Color.GRAY);
+            pwdContrasenia.setText("Contraseña");
+            
+            
+        }
         
         
     }//GEN-LAST:event_pwdContraseniaFocusLost
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // TODO add your handling code here:
+        
+        if(txtUsuario.getText().equals("admin") && String.valueOf(pwdContrasenia.getPassword()).equals("admin")){
+            String usuario = txtUsuario.getText();
+            Home h = new Home(usuario);
+            h.setVisible(true);
+            this.dispose();
+            
+        }else if (txtUsuario.getText().equals("") || String.valueOf(pwdContrasenia.getPassword()).equals("") || String.valueOf(pwdContrasenia.getPassword()).equals("Contraseña") ){
+            
+            JOptionPane.showMessageDialog(this, "Los campos Usuario o Contraseña están vacios", "Campos vacios", JOptionPane.WARNING_MESSAGE );
+            
+        }else{
+            
+                       
+            JOptionPane.showMessageDialog(this, "Los campos Usuario o Contraseña son incorrectos", "Campos incorrectos", JOptionPane.ERROR_MESSAGE );
+
+        }
+        
+        
+    }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -246,7 +291,9 @@ public class Login extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
+         FlatLightLaf.setup();
         java.awt.EventQueue.invokeLater(() -> new Login().setVisible(true));
+        
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
