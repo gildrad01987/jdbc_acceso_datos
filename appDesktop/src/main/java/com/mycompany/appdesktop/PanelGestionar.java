@@ -78,7 +78,7 @@ public class PanelGestionar extends javax.swing.JPanel {
                 .addGroup(panelCabeceraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(panelCabeceraLayout.createSequentialGroup()
                         .addComponent(lblTituloPantalla)
-                        .addGap(0, 689, Short.MAX_VALUE))
+                        .addGap(0, 1091, Short.MAX_VALUE))
                     .addGroup(panelCabeceraLayout.createSequentialGroup()
                         .addComponent(lblDescripcionPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGap(18, 18, 18)
@@ -96,7 +96,7 @@ public class PanelGestionar extends javax.swing.JPanel {
                     .addGroup(javax.swing.GroupLayout.Alignment.LEADING, panelCabeceraLayout.createSequentialGroup()
                         .addGap(50, 50, 50)
                         .addComponent(btnCrear, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)))
-                .addContainerGap(23, Short.MAX_VALUE))
+                .addContainerGap(44, Short.MAX_VALUE))
         );
 
         add(panelCabecera, java.awt.BorderLayout.PAGE_START);
@@ -135,7 +135,7 @@ public class PanelGestionar extends javax.swing.JPanel {
                         .addComponent(txtBusqueda, javax.swing.GroupLayout.PREFERRED_SIZE, 841, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(btnBuscar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 984, Short.MAX_VALUE))
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 1419, Short.MAX_VALUE))
                 .addContainerGap())
         );
         panelCuerpoLayout.setVerticalGroup(
