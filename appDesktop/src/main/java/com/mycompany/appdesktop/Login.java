@@ -63,21 +63,36 @@ public class Login extends javax.swing.JFrame {
   */
         
     }
-       private void getDatos(String wUser,String wpass) {
+       private boolean getDatos(String wUser,String wpass) {
+           
+        boolean respuesta=false;
         String usuario=wUser;
-        String sql = "select * from usuarios where usuario= '?'";
-
+        String sql = "select * from usuarios where usuario= ? and passwords = ?;";
+        
         try (Connection conn = ConexionBD.getConexion();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
-            
+            PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, usuario);
+            pstmt.setString(2, wpass);
             ResultSet rs= pstmt.executeQuery();
-            System.out.println(rs.getInt(0));
-            JOptionPane.showMessageDialog(this, "Datos guardados con éxito.");
-
+            
+            while (rs.next()) {                
+           String clave=rs.getString("passwords");
+           String user=rs.getString("usuario");
+//                System.out.println(""+rs.getString("nombre"));
+//                System.out.println(""+rs.getString("apellido"));
+//                System.out.println(""+rs.getString("dni"));
+                if (user.equalsIgnoreCase(wUser)&& clave.equalsIgnoreCase(wpass)) {
+                    respuesta=true;
+                }else{
+                    
+                }
+            }
+            
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(this, "Error al guardar datos: " + ex.getMessage());
+            //System.out.println(""+ex);
+            System.out.println("Fallo en consulta bd: "+ex);
         }
+        return respuesta;
     }
 
     /**
@@ -287,22 +302,22 @@ public class Login extends javax.swing.JFrame {
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
         
-        if(txtUsuario.getText().equals("admin") && String.valueOf(pwdContrasenia.getPassword()).equals("admin")){
+        //if(txtUsuario.getText().equals("admin") && String.valueOf(pwdContrasenia.getPassword()).equals("admin")){
             String usuario = txtUsuario.getText();
-            System.out.println("");
-            getDatos(usuario, "xx");
+        if(getDatos(txtUsuario.getText(), String.valueOf(pwdContrasenia.getPassword()))){
+            
             Home h = new Home(usuario);
-            getDatos(usuario, "xx");
             h.setVisible(true);
             this.dispose();
-            
+            System.out.println("acceso correcto: "+usuario);
         }else if (txtUsuario.getText().equals("") || String.valueOf(pwdContrasenia.getPassword()).equals("") || String.valueOf(pwdContrasenia.getPassword()).equals("Contraseña") ){
             
             JOptionPane.showMessageDialog(this, "Los campos Usuario o Contraseña están vacios", "Campos vacios", JOptionPane.WARNING_MESSAGE );
+            System.out.println("acceso INcorrecto: "+usuario);
             
         }else{
             
-                       
+            System.out.println("acceso INcorrecto: "+usuario);
             JOptionPane.showMessageDialog(this, "Los campos Usuario o Contraseña son incorrectos", "Campos incorrectos", JOptionPane.ERROR_MESSAGE );
 
         }
@@ -334,6 +349,7 @@ public class Login extends javax.swing.JFrame {
         /* Create and display the form */
          FlatLightLaf.setup();
         java.awt.EventQueue.invokeLater(() -> new Login().setVisible(true));
+        
         
     }
 
