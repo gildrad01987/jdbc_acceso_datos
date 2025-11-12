@@ -9,9 +9,12 @@ import com.formdev.flatlaf.FlatLightLaf;
 import java.awt.Color;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.Timer;
 import java.util.TimerTask;
 import javax.swing.Icon;
+import javax.swing.JButton;
 import javax.swing.JPanel;
 import jiconfont.icons.google_material_design_icons.GoogleMaterialDesignIcons;
 import jiconfont.swing.IconFontSwing;
@@ -24,22 +27,30 @@ public class Home extends javax.swing.JFrame {
     private PanelVentas pnlVentas= new PanelVentas();
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Home.class.getName());
-
+    
     /**
      * Creates new form Home
      */
-    public Home() {
+    public Home(String usuario) {
         
         IconFontSwing .register ( GoogleMaterialDesignIcons .getIconFont () ) ;
         initComponents();
+        
+        
         setLocationRelativeTo(null);
         setExtendedState(MAXIMIZED_BOTH);
         asignarIconos();
         actualizaFecha();
         
-        
+
+            
+        lblUsuario.setText(usuario);
+
+       
         
     }
+    
+    
 
     private void asignarIconos() {
         int tamanio=30;
@@ -86,7 +97,7 @@ public class Home extends javax.swing.JFrame {
         cabeceraMenu = new javax.swing.JPanel();
         logoMenu = new javax.swing.JLabel();
         panelUsuarioFecha = new javax.swing.JPanel();
-        javax.swing.JLabel lblUsuario = new javax.swing.JLabel();
+        lblUsuario = new javax.swing.JLabel();
         lblNow = new javax.swing.JLabel();
         btnInventario = new javax.swing.JButton();
         btnClientes = new javax.swing.JButton();
@@ -311,43 +322,58 @@ public class Home extends javax.swing.JFrame {
     private void btnInventarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInventarioActionPerformed
         
         sustituirPanel(new PanelInventario());
+        resetearColoresMenu();
+        añadirColor(btnInventario);
+        
     }//GEN-LAST:event_btnInventarioActionPerformed
 
     private void btnVentasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVentasActionPerformed
         // TODO add your handling code here:
-        sustituirPanel(new PanelGestionar("Aqui se podra Ver Actualizar, Crear y Modificar las ventas realizadas", "Venta",GoogleMaterialDesignIcons.CONTROL_POINT));
+        resetearColoresMenu();
+        añadirColor(btnVentas);
     }//GEN-LAST:event_btnVentasActionPerformed
 
     private void btnClientesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClientesActionPerformed
-        // TODO add your handling code here:
+       
         
-        sustituirPanel(new PanelGestionar("Aqui se podra Ver Actualizar, Crear y Modificar los clientes", "Clientes",GoogleMaterialDesignIcons.CONTROL_POINT));
+        sustituirPanel(new PanelGestionarClientes());
+        resetearColoresMenu();
+        añadirColor(btnClientes);
     }//GEN-LAST:event_btnClientesActionPerformed
 
     private void btnEmpleadosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEmpleadosActionPerformed
         // TODO add your handling code here:
+        resetearColoresMenu();
+        añadirColor(btnEmpleados);
         //sustituirPanel(new PanelGestionar("Aqui se podra Ver Actualizar, Crear y Modificar los ", "Empleado",GoogleMaterialDesignIcons.CONTROL_POINT));
         sustituirPanel(new PFormularioEmpleado());
     }//GEN-LAST:event_btnEmpleadosActionPerformed
 
     private void btnProveedoresActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProveedoresActionPerformed
         // TODO add your handling code here:
-        sustituirPanel(new PanelGestionar("Aqui se podra Ver Actualizar, Crear y Modificar los ", "Proveedor",GoogleMaterialDesignIcons.CONTROL_POINT));
+        resetearColoresMenu();
+        añadirColor(btnProveedores);
     }//GEN-LAST:event_btnProveedoresActionPerformed
 
     private void btnPedidosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPedidosActionPerformed
         // TODO add your handling code here:
-        sustituirPanel(new PanelGestionar("Aqui se podra Ver Actualizar, Crear y Modificar los ", "Pedido",GoogleMaterialDesignIcons.CONTROL_POINT));
+        sustituirPanel(new PanelGestionarClientes());
+        resetearColoresMenu();
+        añadirColor(btnPedidos);
     }//GEN-LAST:event_btnPedidosActionPerformed
 
     private void btnPromocionesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPromocionesActionPerformed
         // TODO add your handling code here:
         sustituirPanel(new PanelGestionar("Aqui se podra Ver Actualizar, Crear y Modificar los ", "Promocion",GoogleMaterialDesignIcons.CONTROL_POINT));
+        resetearColoresMenu();
+        añadirColor(btnPromociones);
     }//GEN-LAST:event_btnPromocionesActionPerformed
 
     private void btnCategoriasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCategoriasActionPerformed
         // TODO add your handling code here:
         sustituirPanel(new PanelGestionar("Aqui se podra Ver Actualizar, Crear y Modificar los ", "Categoria",GoogleMaterialDesignIcons.CONTROL_POINT));
+        resetearColoresMenu();
+        añadirColor(btnCategorias);
     }//GEN-LAST:event_btnCategoriasActionPerformed
 
     private void sustituirPanel(JPanel wPanel) {
@@ -397,7 +423,6 @@ public class Home extends javax.swing.JFrame {
 
         /* Create and display the form */
         FlatLightLaf.setup();
-        java.awt.EventQueue.invokeLater(() -> new Home().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -414,6 +439,7 @@ public class Home extends javax.swing.JFrame {
     private javax.swing.JButton btnVentas;
     private javax.swing.JPanel cabeceraMenu;
     private javax.swing.JLabel lblNow;
+    private javax.swing.JLabel lblUsuario;
     private javax.swing.JLabel logoMenu;
     private javax.swing.JPanel panelContenido;
     private javax.swing.JPanel panelUsuarioFecha;
@@ -435,5 +461,24 @@ public class Home extends javax.swing.JFrame {
             }
         };
         t.schedule(tt, 1000, 1000);
+    }
+
+    private void resetearColoresMenu() {
+    btnInventario.setBackground(new Color(255, 255, 255));
+    btnVentas.setBackground(new Color(255, 255, 255));
+    btnClientes.setBackground(new Color(255, 255, 255));
+    btnEmpleados.setBackground(new Color(255, 255, 255));
+    btnProveedores.setBackground(new Color(255, 255, 255));
+    btnPedidos.setBackground(new Color(255, 255, 255));
+    btnPromociones.setBackground(new Color(255, 255, 255));
+    btnCategorias.setBackground(new Color(255, 255, 255));
+    
+    
+    }
+
+    private void añadirColor(JButton botonSelected) {
+        
+        botonSelected.setBackground(new Color(219, 244, 192));
+        
     }
 }

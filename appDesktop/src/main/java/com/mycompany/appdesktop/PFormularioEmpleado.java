@@ -7,6 +7,10 @@ package com.mycompany.appdesktop;
 import java.awt.Color;
 import java.awt.event.FocusEvent;
 import java.awt.event.FocusListener;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 
 /**
  *
@@ -147,6 +151,11 @@ public class PFormularioEmpleado extends javax.swing.JPanel {
         btnGuardar.setBackground(new java.awt.Color(102, 255, 102));
         btnGuardar.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         btnGuardar.setText("Guardar");
+        btnGuardar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnGuardarActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 6;
@@ -194,6 +203,11 @@ public class PFormularioEmpleado extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtRolActionPerformed
 
+    private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
+        // TODO add your handling code here:
+        CapturarDatos();
+    }//GEN-LAST:event_btnGuardarActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCancelar;
@@ -207,4 +221,41 @@ public class PFormularioEmpleado extends javax.swing.JPanel {
     private javax.swing.JTextField txtNombre;
     private javax.swing.JTextField txtRol;
     // End of variables declaration//GEN-END:variables
+
+    private void CapturarDatos() {
+        String wEmail = txtEmail.getText();
+        String wNomre = txtNombre.getText();
+        String wRol = txtRol.getText();
+        String wAcciones = txtAcciones.getText();
+        Empleados employ = new Empleados(wEmail, wNomre, wRol, wAcciones);
+        
+        guardarEmpleado(wEmail, wNomre, wRol, wAcciones);
+        
+    }
+
+    private void guardarEmpleado(String wEmail, String wNomre, String wRol, String wAcciones) {
+         
+      String sql = "INSERT INTO empleados (email, nombre, rol, acciones) VALUES (?, ?, ?, ?)";
+
+try (Connection conn = ConexionBD.getConexion();
+     PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+    pstmt.setString(1, wEmail);
+    pstmt.setString(2, wNomre);
+    pstmt.setString(3, wRol);
+    pstmt.setString(4, wAcciones);
+
+    int filasAfectadas = pstmt.executeUpdate();
+
+    if (filasAfectadas > 0) {
+        System.out.println("✅ Registro guardado correctamente.");
+    } else {
+        System.out.println("⚠️ No se guardó el registro.");
+    }
+
+} catch (SQLException ex) {
+    System.out.println("❌ Fallo en consulta BD: " + ex.getMessage());
+}
+
+    }
 }
