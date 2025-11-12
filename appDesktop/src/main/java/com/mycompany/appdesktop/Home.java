@@ -321,7 +321,7 @@ public class Home extends javax.swing.JFrame {
 
     private void btnInventarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInventarioActionPerformed
         
-        sustituirPanel(new PanelInventario());
+        //sustituirPanel(new PanelInventario());
         resetearColoresMenu();
         añadirColor(btnInventario);
         
