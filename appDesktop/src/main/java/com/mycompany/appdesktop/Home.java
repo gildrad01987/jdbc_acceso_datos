@@ -326,7 +326,8 @@ public class Home extends javax.swing.JFrame {
 
     private void btnEmpleadosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEmpleadosActionPerformed
         // TODO add your handling code here:
-        sustituirPanel(new PanelGestionar("Aqui se podra Ver Actualizar, Crear y Modificar los ", "Empleado",GoogleMaterialDesignIcons.CONTROL_POINT));
+        //sustituirPanel(new PanelGestionar("Aqui se podra Ver Actualizar, Crear y Modificar los ", "Empleado",GoogleMaterialDesignIcons.CONTROL_POINT));
+        sustituirPanel(new PFormularioEmpleado());
     }//GEN-LAST:event_btnEmpleadosActionPerformed
 
     private void btnProveedoresActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProveedoresActionPerformed
