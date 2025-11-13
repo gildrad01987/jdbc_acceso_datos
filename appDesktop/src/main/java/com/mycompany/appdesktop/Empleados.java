@@ -14,13 +14,23 @@ public class Empleados {
     private String nombre;    // Nombre del empleado
     private String rol;       // Rol del empleado
     private String acciones;  // Acciones asociadas
+    private String estado;  // Acciones asociadas
+
+    public String getEstado() {
+        return estado;
+    }
+
+    public void setEstado(String estado) {
+        this.estado = estado;
+    }
 
     // Constructor sin ID (para nuevos registros, el ID lo genera la BD)
-    public Empleados(String email, String nombre, String rol, String acciones) {
+    public Empleados(String email, String nombre, String rol, String acciones, String wEstado) {
         this.email = email;
         this.nombre = nombre;
         this.rol = rol;
         this.acciones = acciones;
+        this.estado=wEstado;
     }
 
     // Constructor con ID (para registros existentes en la BD)

@@ -4,7 +4,13 @@
  */
 package com.mycompany.appdesktop;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import javax.swing.JPanel;
+import javax.swing.JTable;
+import javax.swing.table.TableModel;
 
 /**
  *
@@ -15,8 +21,14 @@ public class PanelGestionarEmpleados extends javax.swing.JPanel {
     /**
      * Creates new form PanelGestionarPedido
      */
-    public PanelGestionarEmpleados() {
+    public PanelGestionarEmpleados() {  
         initComponents();
+        TraeEmpleados();
+        String titulos[]={ "Codigo", "Nombre", "Edad", "Profesión","Telefono" };
+        String informacion[][]=null;
+        
+
+        this.TblEmpleados.getModel().setValueAt("hola", 1, 1);
     }
 
     /**
@@ -172,8 +184,8 @@ public class PanelGestionarEmpleados extends javax.swing.JPanel {
     }//GEN-LAST:event_TxtBuscarEmpleadoActionPerformed
 
     private void BtnAñadirEmpleadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAñadirEmpleadoActionPerformed
-        JPanel empleado= new PFormularioEmpleado();
-        empleado.setVisible(true);        // TODO add your handling code here:
+        
+        
     }//GEN-LAST:event_BtnAñadirEmpleadoActionPerformed
 
 
@@ -187,4 +199,29 @@ public class PanelGestionarEmpleados extends javax.swing.JPanel {
     private javax.swing.JLabel lblDescripcionEmpleado;
     private javax.swing.JLabel lblTituloEmpleado;
     // End of variables declaration//GEN-END:variables
+private void TraeEmpleados() {
+           
+        boolean respuesta=false;
+        
+        String sql = "select * from empleados;";
+        
+        
+        try (Connection conn = ConexionBD.getConexion();
+            PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            ResultSet rs= pstmt.executeQuery();
+            
+            while (rs.next()) {                
+            String wNombre=rs.getString("nombre");
+            String wEstado=rs.getString("estado");
+                System.out.println("----"+wNombre+" : "+wEstado);   
+            
+            }
+            
+        } catch (SQLException ex) {
+            //System.out.println(""+ex);
+            System.out.println("Fallo en consulta bd: "+ex);
+        }
+     
+    }
 }
+
