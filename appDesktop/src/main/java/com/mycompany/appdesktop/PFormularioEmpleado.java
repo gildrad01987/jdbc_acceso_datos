@@ -11,24 +11,26 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import javax.swing.JOptionPane;
 
 /**
  *
  * @author MEDAC
  */
 public class PFormularioEmpleado extends javax.swing.JPanel {
-
+    private Empleados wEmpleado;
     /**
      * Creates new form PFormularioEmpleado
      */
     public PFormularioEmpleado() {
         initComponents();
-        
+        /*
         setPlaceholder(txtNombre, "Nombre de empleado");
         setPlaceholder(txtRol, "Rol del empleado");
         setPlaceholder(txtEmail, "Email del empleado");
         setPlaceholder(txtEstado, "Estado del empleado");
         setPlaceholder(txtAcciones, "Acciones del empleado");
+        */
     }
     
     
@@ -70,11 +72,15 @@ public class PFormularioEmpleado extends javax.swing.JPanel {
         txtNombre = new javax.swing.JTextField();
         txtRol = new javax.swing.JTextField();
         txtEmail = new javax.swing.JTextField();
-        txtEstado = new javax.swing.JTextField();
         txtAcciones = new javax.swing.JTextField();
         btnGuardar = new javax.swing.JButton();
         btnCancelar = new javax.swing.JButton();
         btnModificar = new javax.swing.JButton();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
+        chkActivo = new javax.swing.JCheckBox();
 
         jPanel1.setLayout(new java.awt.GridBagLayout());
 
@@ -85,7 +91,6 @@ public class PFormularioEmpleado extends javax.swing.JPanel {
         jPanel1.add(jLabel1, gridBagConstraints);
 
         txtNombre.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        txtNombre.setText("jTextField1");
         txtNombre.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         txtNombre.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -94,13 +99,13 @@ public class PFormularioEmpleado extends javax.swing.JPanel {
         });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
         gridBagConstraints.gridwidth = 3;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.insets = new java.awt.Insets(15, 15, 15, 15);
         jPanel1.add(txtNombre, gridBagConstraints);
 
         txtRol.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        txtRol.setText("jTextField2");
         txtRol.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         txtRol.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -109,41 +114,28 @@ public class PFormularioEmpleado extends javax.swing.JPanel {
         });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 2;
+        gridBagConstraints.gridy = 6;
         gridBagConstraints.gridwidth = 3;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.insets = new java.awt.Insets(15, 15, 15, 15);
         jPanel1.add(txtRol, gridBagConstraints);
 
         txtEmail.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        txtEmail.setText("jTextField3");
         txtEmail.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 3;
-        gridBagConstraints.gridwidth = 3;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.insets = new java.awt.Insets(15, 15, 15, 15);
-        jPanel1.add(txtEmail, gridBagConstraints);
-
-        txtEstado.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        txtEstado.setText("jTextField4");
-        txtEstado.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 4;
         gridBagConstraints.gridwidth = 3;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.insets = new java.awt.Insets(15, 15, 15, 15);
-        jPanel1.add(txtEstado, gridBagConstraints);
+        jPanel1.add(txtEmail, gridBagConstraints);
 
         txtAcciones.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        txtAcciones.setText("jTextField5");
         txtAcciones.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 5;
-        gridBagConstraints.gridwidth = 3;
+        gridBagConstraints.gridy = 8;
+        gridBagConstraints.gridwidth = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.insets = new java.awt.Insets(15, 15, 15, 15);
         jPanel1.add(txtAcciones, gridBagConstraints);
@@ -158,7 +150,7 @@ public class PFormularioEmpleado extends javax.swing.JPanel {
         });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 6;
+        gridBagConstraints.gridy = 11;
         gridBagConstraints.insets = new java.awt.Insets(15, 15, 15, 15);
         jPanel1.add(btnGuardar, gridBagConstraints);
 
@@ -167,7 +159,7 @@ public class PFormularioEmpleado extends javax.swing.JPanel {
         btnCancelar.setText("Cancelar");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 6;
+        gridBagConstraints.gridy = 11;
         gridBagConstraints.insets = new java.awt.Insets(15, 15, 15, 15);
         jPanel1.add(btnCancelar, gridBagConstraints);
 
@@ -176,9 +168,53 @@ public class PFormularioEmpleado extends javax.swing.JPanel {
         btnModificar.setText("Modificar");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
-        gridBagConstraints.gridy = 6;
+        gridBagConstraints.gridy = 11;
         gridBagConstraints.insets = new java.awt.Insets(15, 15, 15, 15);
         jPanel1.add(btnModificar, gridBagConstraints);
+
+        jLabel2.setText("Nombre");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
+        gridBagConstraints.insets = new java.awt.Insets(0, 15, 0, 15);
+        jPanel1.add(jLabel2, gridBagConstraints);
+
+        jLabel3.setText("Email");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.ipadx = 3;
+        gridBagConstraints.ipady = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
+        gridBagConstraints.insets = new java.awt.Insets(0, 15, 0, 15);
+        jPanel1.add(jLabel3, gridBagConstraints);
+
+        jLabel4.setText("Rol");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 5;
+        gridBagConstraints.ipadx = 3;
+        gridBagConstraints.ipady = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
+        gridBagConstraints.insets = new java.awt.Insets(0, 15, 0, 15);
+        jPanel1.add(jLabel4, gridBagConstraints);
+
+        jLabel5.setText("Acciones");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 7;
+        gridBagConstraints.ipadx = 3;
+        gridBagConstraints.ipady = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
+        gridBagConstraints.insets = new java.awt.Insets(0, 15, 0, 15);
+        jPanel1.add(jLabel5, gridBagConstraints);
+
+        chkActivo.setText("Activo");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 8;
+        jPanel1.add(chkActivo, gridBagConstraints);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -189,7 +225,7 @@ public class PFormularioEmpleado extends javax.swing.JPanel {
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 509, Short.MAX_VALUE)
+                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
     }// </editor-fold>//GEN-END:initComponents
@@ -205,7 +241,7 @@ public class PFormularioEmpleado extends javax.swing.JPanel {
 
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
         // TODO add your handling code here:
-        CapturarDatos();
+        guardarEmpleado();
     }//GEN-LAST:event_btnGuardarActionPerformed
 
 
@@ -213,49 +249,105 @@ public class PFormularioEmpleado extends javax.swing.JPanel {
     private javax.swing.JButton btnCancelar;
     private javax.swing.JButton btnGuardar;
     private javax.swing.JButton btnModificar;
+    private javax.swing.JCheckBox chkActivo;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JTextField txtAcciones;
     private javax.swing.JTextField txtEmail;
-    private javax.swing.JTextField txtEstado;
     private javax.swing.JTextField txtNombre;
     private javax.swing.JTextField txtRol;
     // End of variables declaration//GEN-END:variables
 
-    private void CapturarDatos() {
+    private Empleados CapturarDatos() {
         String wEmail = txtEmail.getText();
         String wNomre = txtNombre.getText();
         String wRol = txtRol.getText();
         String wAcciones = txtAcciones.getText();
-        Empleados employ = new Empleados(wEmail, wNomre, wRol, wAcciones);
-        
-        guardarEmpleado(wEmail, wNomre, wRol, wAcciones);
-        
+        String wEstado="N";
+        if (chkActivo.isSelected()) {
+            wEstado="Y";
+        }
+        Empleados e = new Empleados(wEmail, wNomre, wRol, wAcciones, wEstado);
+        return e;
     }
 
-    private void guardarEmpleado(String wEmail, String wNomre, String wRol, String wAcciones) {
+    private void guardarEmpleado() {
+        
+        if (validarFormulario()) {
+             String sql = "INSERT INTO empleados (email, nombre, rol, acciones,estado) VALUES (?, ?, ?, ?,?)";
+             
+          try (Connection conn = ConexionBD.getConexion();
+               PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+              pstmt.setString(1, wEmpleado.getEmail());
+              pstmt.setString(2, wEmpleado.getNombre());
+              pstmt.setString(3, wEmpleado.getRol());
+              pstmt.setString(4, wEmpleado.getAcciones());
+              pstmt.setString(5, wEmpleado.getEstado());
+
+              int filasAfectadas = pstmt.executeUpdate();
+
+              if (filasAfectadas > 0) {
+                  JOptionPane.showMessageDialog(this,"Creacion Correcta"," Se creó correctamente el empleado",JOptionPane.INFORMATION_MESSAGE);
+                  System.out.println("✅ Registro guardado correctamente."+wEmpleado.getEmail());
+              } else {
+                  System.out.println("⚠️ No se guardó el registro.");
+              }
+
+          } catch (SQLException ex) {
+              System.out.println("❌ Fallo en consulta BD: " + ex.getMessage());
+          }
+
+        }
          
-      String sql = "INSERT INTO empleados (email, nombre, rol, acciones) VALUES (?, ?, ?, ?)";
+         
+    }
+    private void actualizarEmpleado(int wId, String wEmail, String wNomre, String wRol, String wAcciones) {
+         
+          String sql = "update  empleados set  email=?, nombre=?,rol=?, acciones=? where id=?;";
 
-try (Connection conn = ConexionBD.getConexion();
-     PreparedStatement pstmt = conn.prepareStatement(sql)) {
+          try (Connection conn = ConexionBD.getConexion();
+               PreparedStatement pstmt = conn.prepareStatement(sql)) {
+              
+              pstmt.setString(1, wEmail);
+              pstmt.setString(2, wNomre);
+              pstmt.setString(3, wRol);
+              pstmt.setString(4, wAcciones);
+              pstmt.setInt(5, wId);
 
-    pstmt.setString(1, wEmail);
-    pstmt.setString(2, wNomre);
-    pstmt.setString(3, wRol);
-    pstmt.setString(4, wAcciones);
+              int filasAfectadas = pstmt.executeUpdate();
 
-    int filasAfectadas = pstmt.executeUpdate();
+              if (filasAfectadas > 0) {
+                  System.out.println("✅ Registro Actualizado correctamente.");
+              } else {
+                  System.out.println("⚠️ No se guardó el registro.");
+              }
 
-    if (filasAfectadas > 0) {
-        System.out.println("✅ Registro guardado correctamente.");
-    } else {
-        System.out.println("⚠️ No se guardó el registro.");
+          } catch (SQLException ex) {
+              System.out.println("❌ Fallo en consulta BD: " + ex.getMessage());
+          }
+
     }
 
-} catch (SQLException ex) {
-    System.out.println("❌ Fallo en consulta BD: " + ex.getMessage());
-}
-
+    private boolean validarFormulario() {
+        boolean rta=false;
+        wEmpleado=CapturarDatos();
+        if (wEmpleado.getEmail().isEmpty()) {
+            JOptionPane.showMessageDialog(this," Error en el campo email","Error de Formulario",JOptionPane.ERROR_MESSAGE);
+            
+        }else if (wEmpleado.getNombre().isEmpty()){
+            JOptionPane.showMessageDialog(this," Error en el campo nombre","Error de Formulario",JOptionPane.ERROR_MESSAGE);
+        }else if (wEmpleado.getRol().isEmpty()){
+            JOptionPane.showMessageDialog(this," Error en el campo rol","Error de Formulario",JOptionPane.ERROR_MESSAGE);
+        }else if (wEmpleado.getAcciones().isEmpty()){
+            JOptionPane.showMessageDialog(this," Error en el campo acciones","Error de Formulario",JOptionPane.ERROR_MESSAGE);
+        }else{
+            rta=true;
+        }
+        return rta;
     }
 }

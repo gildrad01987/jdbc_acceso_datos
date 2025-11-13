@@ -14,13 +14,23 @@ public class Empleados {
     private String nombre;    // Nombre del empleado
     private String rol;       // Rol del empleado
     private String acciones;  // Acciones asociadas
+    private String estado;  // Acciones asociadas
+
+    public String getEstado() {
+        return estado;
+    }
+
+    public void setEstado(String estado) {
+        this.estado = estado;
+    }
 
     // Constructor sin ID (para nuevos registros, el ID lo genera la BD)
-    public Empleados(String email, String nombre, String rol, String acciones) {
+    public Empleados(String email, String nombre, String rol, String acciones, String wEstado) {
         this.email = email;
         this.nombre = nombre;
         this.rol = rol;
         this.acciones = acciones;
+        this.estado=wEstado;
     }
 
     // Constructor con ID (para registros existentes en la BD)
@@ -58,6 +68,29 @@ public class Empleados {
                 ", acciones='" + acciones + '\'' +
                 '}';
     }
+    /*
+    CREATE TABLE `empleados` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `email` varchar(255) NOT NULL,
+  `nombre` varchar(255) NOT NULL,
+  `rol` varchar(100) DEFAULT NULL,
+  `acciones` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+    CREATE TABLE `usuarios` (
+  `nombre` varchar(50) NOT NULL,
+  `apellido` varchar(50) NOT NULL,
+  `dni` varchar(10) NOT NULL,
+  `usuario` varchar(50) NOT NULL,
+  `passwords` varchar(15) NOT NULL,
+  `estado` char(1) NOT NULL,
+  `fecha_creacion` datetime DEFAULT NULL,
+  `fecha_actualizacion` datetime DEFAULT NULL,
+  PRIMARY KEY (`usuario`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
     
+    */
     
 }

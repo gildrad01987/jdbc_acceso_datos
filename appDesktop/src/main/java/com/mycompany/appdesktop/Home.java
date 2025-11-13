@@ -346,7 +346,7 @@ public class Home extends javax.swing.JFrame {
         resetearColoresMenu();
         añadirColor(btnEmpleados);
         //sustituirPanel(new PanelGestionar("Aqui se podra Ver Actualizar, Crear y Modificar los ", "Empleado",GoogleMaterialDesignIcons.CONTROL_POINT));
-        sustituirPanel(new PFormularioEmpleado());
+        sustituirPanel(new PanelGestionarEmpleados());
     }//GEN-LAST:event_btnEmpleadosActionPerformed
 
     private void btnProveedoresActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProveedoresActionPerformed
