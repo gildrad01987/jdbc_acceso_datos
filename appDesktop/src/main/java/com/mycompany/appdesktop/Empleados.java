@@ -58,4 +58,29 @@ public class Empleados {
                 ", acciones='" + acciones + '\'' +
                 '}';
     }
+    /*
+    CREATE TABLE `empleados` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `email` varchar(255) NOT NULL,
+  `nombre` varchar(255) NOT NULL,
+  `rol` varchar(100) DEFAULT NULL,
+  `acciones` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+    CREATE TABLE `usuarios` (
+  `nombre` varchar(50) NOT NULL,
+  `apellido` varchar(50) NOT NULL,
+  `dni` varchar(10) NOT NULL,
+  `usuario` varchar(50) NOT NULL,
+  `passwords` varchar(15) NOT NULL,
+  `estado` char(1) NOT NULL,
+  `fecha_creacion` datetime DEFAULT NULL,
+  `fecha_actualizacion` datetime DEFAULT NULL,
+  PRIMARY KEY (`usuario`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+    
+    */
+    
 }
