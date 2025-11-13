@@ -58,4 +58,6 @@ public class Empleados {
                 ", acciones='" + acciones + '\'' +
                 '}';
     }
+    
+    
 }
