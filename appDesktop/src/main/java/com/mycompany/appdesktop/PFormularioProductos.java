@@ -4,6 +4,10 @@
  */
 package com.mycompany.appdesktop;
 
+import java.awt.Color;
+import javax.swing.JOptionPane;
+import javax.swing.JTextField;
+
 /**
  *
  * @author MEDAC
@@ -30,15 +34,15 @@ public class PFormularioProductos extends javax.swing.JPanel {
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         txtNombre = new javax.swing.JTextField();
-        txtRol = new javax.swing.JTextField();
-        txtEmail = new javax.swing.JTextField();
+        txtCategoria = new javax.swing.JTextField();
         txtEstado = new javax.swing.JTextField();
-        txtAcciones = new javax.swing.JTextField();
         btnGuardar = new javax.swing.JButton();
         btnCancelar = new javax.swing.JButton();
         btnModificar = new javax.swing.JButton();
-        jTextField1 = new javax.swing.JTextField();
-        jCheckBox1 = new javax.swing.JCheckBox();
+        txtAcciones = new javax.swing.JTextField();
+        chkValidar = new javax.swing.JCheckBox();
+        frmPrecio = new javax.swing.JFormattedTextField();
+        frmStock = new javax.swing.JFormattedTextField();
 
         setPreferredSize(new java.awt.Dimension(600, 446));
 
@@ -50,62 +54,72 @@ public class PFormularioProductos extends javax.swing.JPanel {
         gridBagConstraints.insets = new java.awt.Insets(15, 15, 15, 15);
         jPanel1.add(jLabel1, gridBagConstraints);
 
-        txtNombre.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        txtNombre.setText("jTextField1");
-        txtNombre.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        txtNombre.setFont(new java.awt.Font("Trebuchet MS", 0, 18)); // NOI18N
+        txtNombre.setForeground(new java.awt.Color(120, 120, 120));
+        txtNombre.setText("Nombre del producto");
+        txtNombre.setBorder(javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 2, true), javax.swing.BorderFactory.createEmptyBorder(1, 8, 1, 1)));
+        txtNombre.setMargin(new java.awt.Insets(2, 10, 2, 6));
+        txtNombre.setPreferredSize(new java.awt.Dimension(173, 45));
+        txtNombre.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                txtNombreFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                txtNombreFocusLost(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridwidth = 3;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.ipadx = 10;
         gridBagConstraints.insets = new java.awt.Insets(15, 15, 15, 15);
         jPanel1.add(txtNombre, gridBagConstraints);
 
-        txtRol.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        txtRol.setText("jTextField2");
-        txtRol.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        txtCategoria.setFont(new java.awt.Font("Trebuchet MS", 0, 18)); // NOI18N
+        txtCategoria.setForeground(new java.awt.Color(120, 120, 120));
+        txtCategoria.setText("Categoria");
+        txtCategoria.setBorder(javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 2, true), javax.swing.BorderFactory.createEmptyBorder(1, 8, 1, 1)));
+        txtCategoria.setPreferredSize(new java.awt.Dimension(80, 45));
+        txtCategoria.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                txtCategoriaFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                txtCategoriaFocusLost(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
         gridBagConstraints.gridwidth = 3;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.insets = new java.awt.Insets(15, 15, 15, 15);
-        jPanel1.add(txtRol, gridBagConstraints);
+        jPanel1.add(txtCategoria, gridBagConstraints);
 
-        txtEmail.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        txtEmail.setText("jTextField3");
-        txtEmail.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 3;
-        gridBagConstraints.gridwidth = 3;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.insets = new java.awt.Insets(15, 15, 15, 15);
-        jPanel1.add(txtEmail, gridBagConstraints);
-
-        txtEstado.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        txtEstado.setText("jTextField4");
-        txtEstado.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 4;
-        gridBagConstraints.gridwidth = 3;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.insets = new java.awt.Insets(15, 15, 15, 15);
-        jPanel1.add(txtEstado, gridBagConstraints);
-
-        txtAcciones.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        txtAcciones.setText("jTextField5");
-        txtAcciones.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        txtEstado.setFont(new java.awt.Font("Trebuchet MS", 0, 18)); // NOI18N
+        txtEstado.setForeground(new java.awt.Color(120, 120, 120));
+        txtEstado.setText("Estado");
+        txtEstado.setBorder(javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 2, true), javax.swing.BorderFactory.createEmptyBorder(1, 8, 1, 1)));
+        txtEstado.setPreferredSize(new java.awt.Dimension(64, 45));
+        txtEstado.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                txtEstadoFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                txtEstadoFocusLost(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 5;
         gridBagConstraints.gridwidth = 3;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.insets = new java.awt.Insets(15, 15, 15, 15);
-        jPanel1.add(txtAcciones, gridBagConstraints);
+        jPanel1.add(txtEstado, gridBagConstraints);
 
         btnGuardar.setBackground(new java.awt.Color(102, 255, 102));
-        btnGuardar.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        btnGuardar.setFont(new java.awt.Font("Trebuchet MS", 0, 24)); // NOI18N
         btnGuardar.setText("Guardar");
         btnGuardar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -119,7 +133,7 @@ public class PFormularioProductos extends javax.swing.JPanel {
         jPanel1.add(btnGuardar, gridBagConstraints);
 
         btnCancelar.setBackground(new java.awt.Color(255, 102, 102));
-        btnCancelar.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        btnCancelar.setFont(new java.awt.Font("Trebuchet MS", 0, 24)); // NOI18N
         btnCancelar.setText("Cancelar");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
@@ -128,7 +142,7 @@ public class PFormularioProductos extends javax.swing.JPanel {
         jPanel1.add(btnCancelar, gridBagConstraints);
 
         btnModificar.setBackground(new java.awt.Color(153, 204, 255));
-        btnModificar.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        btnModificar.setFont(new java.awt.Font("Trebuchet MS", 0, 24)); // NOI18N
         btnModificar.setText("Modificar");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
@@ -136,20 +150,70 @@ public class PFormularioProductos extends javax.swing.JPanel {
         gridBagConstraints.insets = new java.awt.Insets(15, 15, 15, 15);
         jPanel1.add(btnModificar, gridBagConstraints);
 
-        jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jTextField1.setText("Acciones");
-        jTextField1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        txtAcciones.setFont(new java.awt.Font("Trebuchet MS", 0, 14)); // NOI18N
+        txtAcciones.setForeground(new java.awt.Color(120, 120, 120));
+        txtAcciones.setText("Acciones");
+        txtAcciones.setBorder(javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 2, true), javax.swing.BorderFactory.createEmptyBorder(1, 8, 1, 1)));
+        txtAcciones.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                txtAccionesFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                txtAccionesFocusLost(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 6;
-        jPanel1.add(jTextField1, gridBagConstraints);
+        gridBagConstraints.insets = new java.awt.Insets(15, 15, 15, 15);
+        jPanel1.add(txtAcciones, gridBagConstraints);
 
-        jCheckBox1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jCheckBox1.setText("Validar 18 años");
+        chkValidar.setFont(new java.awt.Font("Trebuchet MS", 0, 14)); // NOI18N
+        chkValidar.setText("Validar 18 años");
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 6;
-        jPanel1.add(jCheckBox1, gridBagConstraints);
+        gridBagConstraints.gridwidth = 2;
+        jPanel1.add(chkValidar, gridBagConstraints);
+
+        frmPrecio.setBorder(javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true), javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true), javax.swing.BorderFactory.createEmptyBorder(1, 8, 1, 1))));
+        frmPrecio.setForeground(new java.awt.Color(120, 120, 120));
+        frmPrecio.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.NumberFormatter(new java.text.DecimalFormat("#0.00"))));
+        frmPrecio.setText("Precio");
+        frmPrecio.setFont(new java.awt.Font("Trebuchet MS", 0, 18)); // NOI18N
+        frmPrecio.setMargin(new java.awt.Insets(2, 0, 2, 6));
+        frmPrecio.setPreferredSize(new java.awt.Dimension(60, 45));
+        frmPrecio.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                frmPrecioFocusGained(evt);
+            }
+        });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.gridwidth = 3;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.insets = new java.awt.Insets(15, 15, 15, 15);
+        jPanel1.add(frmPrecio, gridBagConstraints);
+
+        frmStock.setBorder(javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 2, true), javax.swing.BorderFactory.createEmptyBorder(1, 8, 1, 1)));
+        frmStock.setForeground(new java.awt.Color(120, 120, 120));
+        frmStock.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.NumberFormatter(new java.text.DecimalFormat("#0"))));
+        frmStock.setText("Stock");
+        frmStock.setFont(new java.awt.Font("Trebuchet MS", 0, 18)); // NOI18N
+        frmStock.setPreferredSize(new java.awt.Dimension(126, 45));
+        frmStock.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                frmStockFocusGained(evt);
+            }
+        });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.gridwidth = 3;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.insets = new java.awt.Insets(15, 15, 15, 15);
+        jPanel1.add(frmStock, gridBagConstraints);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -160,7 +224,7 @@ public class PFormularioProductos extends javax.swing.JPanel {
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 467, Short.MAX_VALUE)
                 .addContainerGap())
         );
     }// </editor-fold>//GEN-END:initComponents
@@ -170,23 +234,163 @@ public class PFormularioProductos extends javax.swing.JPanel {
         capturarDatos();
     }//GEN-LAST:event_btnGuardarActionPerformed
 
+    private void txtNombreFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtNombreFocusGained
+        // TODO add your handling code here:
+        
+            if(txtNombre.getText().equals("Nombre del producto")){
+            txtNombre.setText("");
+            txtNombre.setForeground(Color.BLACK);
+            
+        }
+        
+        
+    }//GEN-LAST:event_txtNombreFocusGained
+
+    private void txtNombreFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtNombreFocusLost
+        // TODO add your handling code here:
+        
+            if(txtNombre.getText().isEmpty()){
+                        
+            txtNombre.setForeground(Color.GRAY);
+
+            txtNombre.setText("Nombre del producto");
+   
+        }
+        
+        
+    }//GEN-LAST:event_txtNombreFocusLost
+
+    private void txtCategoriaFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtCategoriaFocusGained
+        // TODO add your handling code here:
+        
+                    if(txtCategoria.getText().equals("Categoria")){
+            txtCategoria.setText("");
+            txtCategoria.setForeground(Color.BLACK);
+            
+        }
+        
+    }//GEN-LAST:event_txtCategoriaFocusGained
+
+    private void txtCategoriaFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtCategoriaFocusLost
+        // TODO add your handling code here:
+        
+                    if(txtCategoria.getText().isEmpty()){
+                        
+            txtCategoria.setForeground(Color.GRAY);
+
+            txtCategoria.setText("Categoria");
+   
+        }
+        
+    }//GEN-LAST:event_txtCategoriaFocusLost
+
+    private void txtEstadoFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEstadoFocusGained
+        // TODO add your handling code here:
+        
+                                          
+        if(txtEstado.getText().equals("Estado")){
+            txtEstado.setText("");
+            txtEstado.setForeground(Color.BLACK);
+            
+        }
+        
+    }//GEN-LAST:event_txtEstadoFocusGained
+
+    private void txtEstadoFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEstadoFocusLost
+        // TODO add your handling code here:
+        
+                                        
+        if(txtEstado.getText().isEmpty()){
+                        
+            txtEstado.setForeground(Color.GRAY);
+
+            txtEstado.setText("Estado");
+   
+        }
+    }//GEN-LAST:event_txtEstadoFocusLost
+
+    private void txtAccionesFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtAccionesFocusGained
+        // TODO add your handling code here:
+        
+               if(txtAcciones.getText().equals("Acciones")){
+            txtAcciones.setText("");
+            txtAcciones.setForeground(Color.BLACK);
+            
+        }
+        
+    }//GEN-LAST:event_txtAccionesFocusGained
+
+    private void txtAccionesFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtAccionesFocusLost
+        // TODO add your handling code here:
+        
+                if(txtAcciones.getText().isEmpty()){
+                        
+            txtAcciones.setForeground(Color.GRAY);
+
+            txtAcciones.setText("Acciones");
+   
+        }
+        
+    }//GEN-LAST:event_txtAccionesFocusLost
+
+    private void frmPrecioFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_frmPrecioFocusGained
+        // TODO add your handling code here:
+        
+        
+                     if(frmPrecio.getText().equals("Precio")){
+            frmPrecio.setText("");
+            frmPrecio.setForeground(Color.BLACK);
+            
+        }
+        
+    }//GEN-LAST:event_frmPrecioFocusGained
+
+    private void frmStockFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_frmStockFocusGained
+        // TODO add your handling code here:
+        
+                             if(frmStock.getText().equals("Stock")){
+            frmStock.setText("");
+            frmStock.setForeground(Color.BLACK);
+            
+        }
+    }//GEN-LAST:event_frmStockFocusGained
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCancelar;
     private javax.swing.JButton btnGuardar;
     private javax.swing.JButton btnModificar;
-    private javax.swing.JCheckBox jCheckBox1;
+    private javax.swing.JCheckBox chkValidar;
+    private javax.swing.JFormattedTextField frmPrecio;
+    private javax.swing.JFormattedTextField frmStock;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JTextField jTextField1;
     private javax.swing.JTextField txtAcciones;
-    private javax.swing.JTextField txtEmail;
+    private javax.swing.JTextField txtCategoria;
     private javax.swing.JTextField txtEstado;
     private javax.swing.JTextField txtNombre;
-    private javax.swing.JTextField txtRol;
     // End of variables declaration//GEN-END:variables
 
+    private boolean campoVacio(JTextField campo, String textoPorDefecto) {
+    return campo.getText().isEmpty() || campo.getText().equals(textoPorDefecto);
+}
+    
+
+    
     private void capturarDatos() {
+        
+        
+        if(campoVacio(txtNombre, "Nombre del producto") ||
+                campoVacio(txtCategoria, "Categoria") ||
+                campoVacio(frmStock, "Stock") ||
+                campoVacio(frmPrecio, "Precio") ||
+                campoVacio(txtEstado, "Estado") ||
+                campoVacio(txtAcciones, "Acciones")){
+            
+            JOptionPane.showMessageDialog(this, "Campos vacios, por favor, rellena los campos", "Campos vacios", JOptionPane.WARNING_MESSAGE);
+            
+            
+        }
         
     }
 }

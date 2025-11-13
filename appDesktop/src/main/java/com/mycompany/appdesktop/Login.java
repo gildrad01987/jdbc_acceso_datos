@@ -196,6 +196,7 @@ public class Login extends javax.swing.JFrame {
         jButton1.setForeground(new java.awt.Color(0, 51, 51));
         jButton1.setText("Iniciar Sesión");
         jButton1.setBorder(javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 0, true), javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1)));
+        jButton1.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         jButton1.setPreferredSize(new java.awt.Dimension(99, 50));
         jButton1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

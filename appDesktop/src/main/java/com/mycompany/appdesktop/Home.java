@@ -208,6 +208,11 @@ public class Home extends javax.swing.JFrame {
         btnProductos.setIconTextGap(5);
         btnProductos.setMargin(new java.awt.Insets(3, 3, 3, 3));
         btnProductos.setPreferredSize(new java.awt.Dimension(200, 50));
+        btnProductos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnProductosActionPerformed(evt);
+            }
+        });
         panelMenu.add(btnProductos);
 
         btnVentas.setFont(new java.awt.Font("Yu Gothic Medium", 1, 18)); // NOI18N
@@ -375,6 +380,15 @@ public class Home extends javax.swing.JFrame {
         resetearColoresMenu();
         añadirColor(btnCategorias);
     }//GEN-LAST:event_btnCategoriasActionPerformed
+
+    private void btnProductosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProductosActionPerformed
+        // TODO add your handling code here:
+        
+        sustituirPanel(new PFormularioProductos());
+        resetearColoresMenu();
+        añadirColor(btnProductos);
+        
+    }//GEN-LAST:event_btnProductosActionPerformed
 
     private void sustituirPanel(JPanel wPanel) {
         // TODO add your handling code here:
