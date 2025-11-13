@@ -121,6 +121,7 @@ public class PFormularioProductos extends javax.swing.JPanel {
         btnGuardar.setBackground(new java.awt.Color(102, 255, 102));
         btnGuardar.setFont(new java.awt.Font("Trebuchet MS", 0, 24)); // NOI18N
         btnGuardar.setText("Guardar");
+        btnGuardar.setPreferredSize(new java.awt.Dimension(116, 45));
         btnGuardar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnGuardarActionPerformed(evt);
@@ -135,6 +136,7 @@ public class PFormularioProductos extends javax.swing.JPanel {
         btnCancelar.setBackground(new java.awt.Color(255, 102, 102));
         btnCancelar.setFont(new java.awt.Font("Trebuchet MS", 0, 24)); // NOI18N
         btnCancelar.setText("Cancelar");
+        btnCancelar.setPreferredSize(new java.awt.Dimension(124, 45));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 7;
@@ -144,6 +146,7 @@ public class PFormularioProductos extends javax.swing.JPanel {
         btnModificar.setBackground(new java.awt.Color(153, 204, 255));
         btnModificar.setFont(new java.awt.Font("Trebuchet MS", 0, 24)); // NOI18N
         btnModificar.setText("Modificar");
+        btnModificar.setPreferredSize(new java.awt.Dimension(130, 45));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 7;
@@ -154,6 +157,7 @@ public class PFormularioProductos extends javax.swing.JPanel {
         txtAcciones.setForeground(new java.awt.Color(120, 120, 120));
         txtAcciones.setText("Acciones");
         txtAcciones.setBorder(javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 2, true), javax.swing.BorderFactory.createEmptyBorder(1, 8, 1, 1)));
+        txtAcciones.setPreferredSize(new java.awt.Dimension(71, 45));
         txtAcciones.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusGained(java.awt.event.FocusEvent evt) {
                 txtAccionesFocusGained(evt);
@@ -165,6 +169,7 @@ public class PFormularioProductos extends javax.swing.JPanel {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 6;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.insets = new java.awt.Insets(15, 15, 15, 15);
         jPanel1.add(txtAcciones, gridBagConstraints);
 
