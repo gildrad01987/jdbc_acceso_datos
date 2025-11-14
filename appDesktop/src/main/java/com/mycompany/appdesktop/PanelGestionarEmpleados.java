@@ -184,9 +184,7 @@ public class PanelGestionarEmpleados extends javax.swing.JPanel {
     }//GEN-LAST:event_TxtBuscarEmpleadoActionPerformed
 
     private void BtnAñadirEmpleadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAñadirEmpleadoActionPerformed
-        
-        
-        
+            sustituirPanel(new PFormularioEmpleado());
     }//GEN-LAST:event_BtnAñadirEmpleadoActionPerformed
 
 
@@ -211,10 +209,21 @@ private void TraeEmpleados() {
             PreparedStatement pstmt = conn.prepareStatement(sql)) {
             ResultSet rs= pstmt.executeQuery();
             
-            while (rs.next()) {                
-            String wNombre=rs.getString("nombre");
-            String wEstado=rs.getString("estado");
-                System.out.println("----"+wNombre+" : "+wEstado);   
+            while (rs.next()) {
+                int columnas=rs.getRow();
+                System.out.println(""+columnas);
+                String wNombre=rs.getString("nombre");
+                String wEstado=rs.getString("estado");
+                String wEmail=rs.getString("email");
+                String wRol=rs.getString("rol");
+                String wAcciones=rs.getString("acciones");
+                
+                this.TblEmpleados.getModel().setValueAt(wNombre, rs.getRow(),0 );
+                this.TblEmpleados.getModel().setValueAt(wRol, rs.getRow(), 1);
+                this.TblEmpleados.getModel().setValueAt(wEmail, rs.getRow(), 2);
+                this.TblEmpleados.getModel().setValueAt(wEstado, rs.getRow(), 3);
+                this.TblEmpleados.getModel().setValueAt(wAcciones, rs.getRow(), 4);
+                
             
             }
             
@@ -223,6 +232,14 @@ private void TraeEmpleados() {
             System.out.println("Fallo en consulta bd: "+ex);
         }
      
+    }
+
+    private void sustituirPanel(JPanel pFormularioCliente) {
+        PnlCuerpoEmpleados.removeAll();
+        PnlCuerpoEmpleados.add(pFormularioCliente);
+        PnlCuerpoEmpleados.revalidate();
+        PnlCuerpoEmpleados.repaint();
+    
     }
 }
 

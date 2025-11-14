@@ -391,7 +391,6 @@ public class Home extends javax.swing.JFrame {
     }//GEN-LAST:event_btnProductosActionPerformed
 
     private void sustituirPanel(JPanel wPanel) {
-        // TODO add your handling code here:
         panelContenido.removeAll();
         panelContenido.add(wPanel);
         panelContenido.revalidate();

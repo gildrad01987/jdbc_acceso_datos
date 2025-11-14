@@ -12,6 +12,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 
 /**
  *
@@ -278,7 +279,7 @@ public class PFormularioEmpleado extends javax.swing.JPanel {
     private void guardarEmpleado() {
         
         if (validarFormulario()) {
-             String sql = "INSERT INTO empleados (email, nombre, rol, acciones,estado) VALUES (?, ?, ?, ?,?)";
+             String sql = "INSERT INTO empleados (email, nombre, rol, acciones,estado,fecha_creacion, fecha_actualizacion ) VALUES (?, ?, ?, ?,?,current_timestamp(), current_timestamp())";
              
           try (Connection conn = ConexionBD.getConexion();
                PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -294,6 +295,7 @@ public class PFormularioEmpleado extends javax.swing.JPanel {
               if (filasAfectadas > 0) {
                   JOptionPane.showMessageDialog(this,"Creacion Correcta"," Se creó correctamente el empleado",JOptionPane.INFORMATION_MESSAGE);
                   System.out.println("✅ Registro guardado correctamente."+wEmpleado.getEmail());
+                  
               } else {
                   System.out.println("⚠️ No se guardó el registro.");
               }
@@ -306,6 +308,7 @@ public class PFormularioEmpleado extends javax.swing.JPanel {
          
          
     }
+    
     private void actualizarEmpleado(int wId, String wEmail, String wNomre, String wRol, String wAcciones) {
          
           String sql = "update  empleados set  email=?, nombre=?,rol=?, acciones=? where id=?;";
@@ -330,6 +333,7 @@ public class PFormularioEmpleado extends javax.swing.JPanel {
           } catch (SQLException ex) {
               System.out.println("❌ Fallo en consulta BD: " + ex.getMessage());
           }
+          System.out.println("||||| "+super.getName());
 
     }
 
