@@ -187,6 +187,7 @@ public class PanelGestionarEmpleados extends javax.swing.JPanel {
         
         
         
+        
     }//GEN-LAST:event_BtnAñadirEmpleadoActionPerformed
 
 

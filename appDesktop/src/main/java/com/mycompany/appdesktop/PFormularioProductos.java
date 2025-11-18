@@ -382,8 +382,21 @@ public class PFormularioProductos extends javax.swing.JPanel {
     
 
     
-    private void capturarDatos() {
-        
+private Productos capturarDatos() {
+
+    String nombre = txtNombre.getText();
+    String categoria = txtCategoria.getText();   
+    int stock = Integer.parseInt(frmStock.getText()); 
+    double precio = Double.parseDouble(frmPrecio.getText());
+    String estado = txtEstado.getText();
+    String acciones = txtAcciones.getText();
+
+    Productos p = new Productos(nombre, categoria, stock, precio, estado, acciones);
+    return p;
+}
+
+    
+    private void validarDatos (){
         
         if(campoVacio(txtNombre, "Nombre del producto") ||
                 campoVacio(txtCategoria, "Categoria") ||
