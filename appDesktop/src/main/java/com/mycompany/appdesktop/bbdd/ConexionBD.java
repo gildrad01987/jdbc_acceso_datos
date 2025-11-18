@@ -9,10 +9,11 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class ConexionBD {
+    
     private static Connection conexion = null;
-    private static final String URL = "jdbc:mysql://localhost:3306/interfaces"; // Reemplazar
-    private static final String USUARIO = "root"; // Reemplazar
-    private static final String CONTRASENA = "YEKA1987"; // Reemplazar
+    private static final String URL = "jdbc:mysql://151.245.0.73/interfaces"; // Reemplazar
+    private static final String USUARIO = "usuario"; // Reemplazar
+    private static final String CONTRASENA = "1234"; // Reemplazar
 
     
     
