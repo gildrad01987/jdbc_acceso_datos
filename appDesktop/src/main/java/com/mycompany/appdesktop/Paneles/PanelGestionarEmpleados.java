@@ -2,13 +2,14 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
-package com.mycompany.appdesktop;
+package com.mycompany.appdesktop.Paneles;
 
+import com.mycompany.appdesktop.bbdd.ConexionBD;
+import com.mycompany.appdesktop.Formularios.PFormularioEmpleado;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JTable;
 import javax.swing.table.TableModel;
@@ -18,7 +19,6 @@ import javax.swing.table.TableModel;
  * @author peperiveralozano
  */
 public class PanelGestionarEmpleados extends javax.swing.JPanel {
-    private PFormularioEmpleado formulario= new PFormularioEmpleado();
 
     /**
      * Creates new form PanelGestionarPedido
@@ -26,7 +26,11 @@ public class PanelGestionarEmpleados extends javax.swing.JPanel {
     public PanelGestionarEmpleados() {  
         initComponents();
         TraeEmpleados();
+        String titulos[]={ "Codigo", "Nombre", "Edad", "Profesión","Telefono" };
+        String informacion[][]=null;
         
+
+        this.TblEmpleados.getModel().setValueAt("hola", 1, 1);
     }
 
     /**
@@ -182,23 +186,10 @@ public class PanelGestionarEmpleados extends javax.swing.JPanel {
     }//GEN-LAST:event_TxtBuscarEmpleadoActionPerformed
 
     private void BtnAñadirEmpleadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAñadirEmpleadoActionPerformed
-            sustituirPanel(formulario);
-            
+            sustituirPanel(new PFormularioEmpleado());
     }//GEN-LAST:event_BtnAñadirEmpleadoActionPerformed
 
-    private void llamarformulario(){
-        JPanel p =new JPanel();
-        
-        
-        PFormularioCliente pf =new PFormularioCliente();
-        pf.setVisible(true);
-        
-        p.add(pf);
-        p.setVisible(true);
-        
-       
-        
-    }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton BtnAñadirEmpleado;
     private javax.swing.JPanel PnlCabeceraEmpleado;
@@ -252,6 +243,5 @@ private void TraeEmpleados() {
         PnlCuerpoEmpleados.repaint();
     
     }
-    
 }
 

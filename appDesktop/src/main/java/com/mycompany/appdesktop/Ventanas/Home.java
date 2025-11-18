@@ -2,8 +2,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package com.mycompany.appdesktop;
+package com.mycompany.appdesktop.Ventanas;
 
+import com.mycompany.appdesktop.Formularios.PFormularioProductos;
+import com.mycompany.appdesktop.Paneles.PanelGestionarEmpleados;
+import com.mycompany.appdesktop.Paneles.PanelGestionarClientes;
+import com.mycompany.appdesktop.Paneles.PanelGestionar;
+import com.mycompany.appdesktop.Paneles.PanelVentas;
 import com.formdev.flatlaf.FlatIntelliJLaf;
 import com.formdev.flatlaf.FlatLightLaf;
 import java.awt.Color;
@@ -326,7 +331,7 @@ public class Home extends javax.swing.JFrame {
 
     private void btnInventarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInventarioActionPerformed
         
-        sustituirPanel(new PanelInventario());
+        //sustituirPanel(new PanelInventario());
         resetearColoresMenu();
         añadirColor(btnInventario);
         
