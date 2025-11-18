@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.mycompany.appdesktop;
+package com.mycompany.appdesktop.bbdd;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -12,7 +12,7 @@ public class ConexionBD {
     private static Connection conexion = null;
     private static final String URL = "jdbc:mysql://localhost:3306/interfaces"; // Reemplazar
     private static final String USUARIO = "root"; // Reemplazar
-    private static final String CONTRASENA = "1234"; // Reemplazar
+    private static final String CONTRASENA = "YEKA1987"; // Reemplazar
 
     
     

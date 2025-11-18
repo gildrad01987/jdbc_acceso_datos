@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
-package com.mycompany.appdesktop;
+package com.mycompany.appdesktop.Formularios;
 
 import java.awt.Color;
 import javax.swing.JOptionPane;
@@ -382,21 +382,8 @@ public class PFormularioProductos extends javax.swing.JPanel {
     
 
     
-private Productos capturarDatos() {
-
-    String nombre = txtNombre.getText();
-    String categoria = txtCategoria.getText();   
-    int stock = Integer.parseInt(frmStock.getText()); 
-    double precio = Double.parseDouble(frmPrecio.getText());
-    String estado = txtEstado.getText();
-    String acciones = txtAcciones.getText();
-
-    Productos p = new Productos(nombre, categoria, stock, precio, estado, acciones);
-    return p;
-}
-
-    
-    private void validarDatos (){
+    private void capturarDatos() {
+        
         
         if(campoVacio(txtNombre, "Nombre del producto") ||
                 campoVacio(txtCategoria, "Categoria") ||
