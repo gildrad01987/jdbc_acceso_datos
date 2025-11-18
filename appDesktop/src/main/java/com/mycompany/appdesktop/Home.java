@@ -208,6 +208,11 @@ public class Home extends javax.swing.JFrame {
         btnProductos.setIconTextGap(5);
         btnProductos.setMargin(new java.awt.Insets(3, 3, 3, 3));
         btnProductos.setPreferredSize(new java.awt.Dimension(200, 50));
+        btnProductos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnProductosActionPerformed(evt);
+            }
+        });
         panelMenu.add(btnProductos);
 
         btnVentas.setFont(new java.awt.Font("Yu Gothic Medium", 1, 18)); // NOI18N
@@ -329,7 +334,6 @@ public class Home extends javax.swing.JFrame {
 
     private void btnVentasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVentasActionPerformed
         // TODO add your handling code here:
-        sustituirPanel(new PanelGestionar("Aqui se podra Ver Actualizar, Crear y Modificar las ventas realizadas", "Venta",GoogleMaterialDesignIcons.CONTROL_POINT));
         resetearColoresMenu();
         añadirColor(btnVentas);
     }//GEN-LAST:event_btnVentasActionPerformed
@@ -344,14 +348,14 @@ public class Home extends javax.swing.JFrame {
 
     private void btnEmpleadosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEmpleadosActionPerformed
         // TODO add your handling code here:
-        sustituirPanel(new PanelGestionar("Aqui se podra Ver Actualizar, Crear y Modificar los ", "Empleado",GoogleMaterialDesignIcons.CONTROL_POINT));
         resetearColoresMenu();
         añadirColor(btnEmpleados);
+        //sustituirPanel(new PanelGestionar("Aqui se podra Ver Actualizar, Crear y Modificar los ", "Empleado",GoogleMaterialDesignIcons.CONTROL_POINT));
+        sustituirPanel(new PanelGestionarEmpleados());
     }//GEN-LAST:event_btnEmpleadosActionPerformed
 
     private void btnProveedoresActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProveedoresActionPerformed
         // TODO add your handling code here:
-        sustituirPanel(new PanelGestionar("Aqui se podra Ver Actualizar, Crear y Modificar los ", "Proveedor",GoogleMaterialDesignIcons.CONTROL_POINT));
         resetearColoresMenu();
         añadirColor(btnProveedores);
     }//GEN-LAST:event_btnProveedoresActionPerformed
@@ -377,8 +381,16 @@ public class Home extends javax.swing.JFrame {
         añadirColor(btnCategorias);
     }//GEN-LAST:event_btnCategoriasActionPerformed
 
-    private void sustituirPanel(JPanel wPanel) {
+    private void btnProductosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProductosActionPerformed
         // TODO add your handling code here:
+        
+        sustituirPanel(new PFormularioProductos());
+        resetearColoresMenu();
+        añadirColor(btnProductos);
+        
+    }//GEN-LAST:event_btnProductosActionPerformed
+
+    private void sustituirPanel(JPanel wPanel) {
         panelContenido.removeAll();
         panelContenido.add(wPanel);
         panelContenido.revalidate();

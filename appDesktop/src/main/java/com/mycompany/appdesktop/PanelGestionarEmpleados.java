@@ -4,6 +4,14 @@
  */
 package com.mycompany.appdesktop;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import javax.swing.JPanel;
+import javax.swing.JTable;
+import javax.swing.table.TableModel;
+
 /**
  *
  * @author peperiveralozano
@@ -13,8 +21,14 @@ public class PanelGestionarEmpleados extends javax.swing.JPanel {
     /**
      * Creates new form PanelGestionarPedido
      */
-    public PanelGestionarEmpleados() {
+    public PanelGestionarEmpleados() {  
         initComponents();
+        TraeEmpleados();
+        String titulos[]={ "Codigo", "Nombre", "Edad", "Profesión","Telefono" };
+        String informacion[][]=null;
+        
+
+        this.TblEmpleados.getModel().setValueAt("hola", 1, 1);
     }
 
     /**
@@ -85,6 +99,11 @@ public class PanelGestionarEmpleados extends javax.swing.JPanel {
         BtnAñadirEmpleado.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
         BtnAñadirEmpleado.setText("+ Añadir Empleado");
         BtnAñadirEmpleado.setMargin(new java.awt.Insets(14, 14, 14, 14));
+        BtnAñadirEmpleado.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnAñadirEmpleadoActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 0;
@@ -164,6 +183,10 @@ public class PanelGestionarEmpleados extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_TxtBuscarEmpleadoActionPerformed
 
+    private void BtnAñadirEmpleadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAñadirEmpleadoActionPerformed
+            sustituirPanel(new PFormularioEmpleado());
+    }//GEN-LAST:event_BtnAñadirEmpleadoActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton BtnAñadirEmpleado;
@@ -175,4 +198,48 @@ public class PanelGestionarEmpleados extends javax.swing.JPanel {
     private javax.swing.JLabel lblDescripcionEmpleado;
     private javax.swing.JLabel lblTituloEmpleado;
     // End of variables declaration//GEN-END:variables
+private void TraeEmpleados() {
+           
+        boolean respuesta=false;
+        
+        String sql = "select * from empleados;";
+        
+        
+        try (Connection conn = ConexionBD.getConexion();
+            PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            ResultSet rs= pstmt.executeQuery();
+            
+            while (rs.next()) {
+                int columnas=rs.getRow();
+                System.out.println(""+columnas);
+                String wNombre=rs.getString("nombre");
+                String wEstado=rs.getString("estado");
+                String wEmail=rs.getString("email");
+                String wRol=rs.getString("rol");
+                String wAcciones=rs.getString("acciones");
+                
+                this.TblEmpleados.getModel().setValueAt(wNombre, rs.getRow(),0 );
+                this.TblEmpleados.getModel().setValueAt(wRol, rs.getRow(), 1);
+                this.TblEmpleados.getModel().setValueAt(wEmail, rs.getRow(), 2);
+                this.TblEmpleados.getModel().setValueAt(wEstado, rs.getRow(), 3);
+                this.TblEmpleados.getModel().setValueAt(wAcciones, rs.getRow(), 4);
+                
+            
+            }
+            
+        } catch (SQLException ex) {
+            //System.out.println(""+ex);
+            System.out.println("Fallo en consulta bd: "+ex);
+        }
+     
+    }
+
+    private void sustituirPanel(JPanel pFormularioCliente) {
+        PnlCuerpoEmpleados.removeAll();
+        PnlCuerpoEmpleados.add(pFormularioCliente);
+        PnlCuerpoEmpleados.revalidate();
+        PnlCuerpoEmpleados.repaint();
+    
+    }
 }
+
