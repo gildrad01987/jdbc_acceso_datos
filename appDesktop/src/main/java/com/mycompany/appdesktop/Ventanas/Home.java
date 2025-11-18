@@ -204,6 +204,11 @@ public class Home extends javax.swing.JFrame {
         btnFacturas.setIconTextGap(5);
         btnFacturas.setMargin(new java.awt.Insets(3, 3, 3, 3));
         btnFacturas.setPreferredSize(new java.awt.Dimension(200, 50));
+        btnFacturas.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnFacturasActionPerformed(evt);
+            }
+        });
         panelMenu.add(btnFacturas);
 
         btnProductos.setFont(new java.awt.Font("Yu Gothic Medium", 1, 18)); // NOI18N
@@ -395,6 +400,13 @@ public class Home extends javax.swing.JFrame {
         
     }//GEN-LAST:event_btnProductosActionPerformed
 
+    private void btnFacturasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFacturasActionPerformed
+        
+        resetearColoresMenu();
+        añadirColor(btnFacturas);
+        
+    }//GEN-LAST:event_btnFacturasActionPerformed
+
     private void sustituirPanel(JPanel wPanel) {
         panelContenido.removeAll();
         panelContenido.add(wPanel);
@@ -483,10 +495,13 @@ public class Home extends javax.swing.JFrame {
 
     private void resetearColoresMenu() {
     btnInventario.setBackground(new Color(255, 255, 255));
-    btnVentas.setBackground(new Color(255, 255, 255));
     btnClientes.setBackground(new Color(255, 255, 255));
+    btnFacturas.setBackground(new Color(255, 255, 255));
+    btnProductos.setBackground(new Color(255, 255, 255));
+    btnVentas.setBackground(new Color(255, 255, 255));
     btnEmpleados.setBackground(new Color(255, 255, 255));
     btnProveedores.setBackground(new Color(255, 255, 255));
+    btnInformes.setBackground(new Color(255, 255, 255));
     btnPedidos.setBackground(new Color(255, 255, 255));
     btnPromociones.setBackground(new Color(255, 255, 255));
     btnCategorias.setBackground(new Color(255, 255, 255));
