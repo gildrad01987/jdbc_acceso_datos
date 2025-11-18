@@ -20,6 +20,7 @@ import javax.swing.JPanel;
  */
 public class PFormularioEmpleado extends javax.swing.JPanel {
     private Empleados wEmpleado;
+    public boolean created=false;
     /**
      * Creates new form PFormularioEmpleado
      */
@@ -243,6 +244,7 @@ public class PFormularioEmpleado extends javax.swing.JPanel {
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
         // TODO add your handling code here:
         guardarEmpleado();
+        ocultarFormulario();
     }//GEN-LAST:event_btnGuardarActionPerformed
 
 
@@ -353,5 +355,14 @@ public class PFormularioEmpleado extends javax.swing.JPanel {
             rta=true;
         }
         return rta;
+        
+      
     }
+
+    private void ocultarFormulario() {
+        System.out.println("ya quedo"); 
+    }
+
+    
+    
 }
