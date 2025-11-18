@@ -2,8 +2,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
-package com.mycompany.appdesktop;
+package com.mycompany.appdesktop.Paneles;
 
+import com.mycompany.appdesktop.bbdd.ConexionBD;
+import com.mycompany.appdesktop.Formularios.PFormularioEmpleado;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;

@@ -2,8 +2,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
-package com.mycompany.appdesktop;
+package com.mycompany.appdesktop.Formularios;
 
+import com.mycompany.appdesktop.bbdd.ConexionBD;
+import com.mycompany.appdesktop.bbdd.Empleados;
 import java.awt.Color;
 import java.awt.event.FocusEvent;
 import java.awt.event.FocusListener;

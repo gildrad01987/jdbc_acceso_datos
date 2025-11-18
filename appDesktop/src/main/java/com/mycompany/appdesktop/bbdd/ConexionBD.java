@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.mycompany.appdesktop;
+package com.mycompany.appdesktop.bbdd;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
