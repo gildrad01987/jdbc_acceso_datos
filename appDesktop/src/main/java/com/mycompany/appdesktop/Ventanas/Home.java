@@ -11,6 +11,7 @@ import com.mycompany.appdesktop.Paneles.PanelGestionar;
 import com.mycompany.appdesktop.Paneles.PanelVentas;
 import com.formdev.flatlaf.FlatIntelliJLaf;
 import com.formdev.flatlaf.FlatLightLaf;
+import com.mycompany.appdesktop.Paneles.PanelGestionarProductos;
 import java.awt.Color;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -394,7 +395,7 @@ public class Home extends javax.swing.JFrame {
     private void btnProductosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProductosActionPerformed
         // TODO add your handling code here:
         
-        sustituirPanel(new PFormularioProductos());
+        sustituirPanel(new PanelGestionarProductos());
         resetearColoresMenu();
         añadirColor(btnProductos);
         

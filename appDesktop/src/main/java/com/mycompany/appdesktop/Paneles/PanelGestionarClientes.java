@@ -4,6 +4,9 @@
  */
 package com.mycompany.appdesktop.Paneles;
 
+import com.mycompany.appdesktop.Formularios.PFormularioCliente;
+import javax.swing.JPanel;
+
 /**
  *
  * @author peperiveralozano
@@ -85,6 +88,11 @@ public class PanelGestionarClientes extends javax.swing.JPanel {
         BtnAñadirCliente.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
         BtnAñadirCliente.setText("+ Añadir Cliente");
         BtnAñadirCliente.setMargin(new java.awt.Insets(14, 14, 14, 14));
+        BtnAñadirCliente.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnAñadirClienteActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 0;
@@ -164,6 +172,25 @@ public class PanelGestionarClientes extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_TxtBuscarClienteActionPerformed
 
+    private void BtnAñadirClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAñadirClienteActionPerformed
+        // TODO add your handling code here:
+        
+        sustituirPanel(new PFormularioCliente());
+        
+        
+        
+    }//GEN-LAST:event_BtnAñadirClienteActionPerformed
+
+    
+            private void sustituirPanel(JPanel pFormularioCliente) {
+        PnlCuerpoCliente.removeAll();
+        PnlCuerpoCliente.add(pFormularioCliente);
+        PnlCuerpoCliente.revalidate();
+        PnlCuerpoCliente.repaint();
+    
+    }
+    
+    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton BtnAñadirCliente;

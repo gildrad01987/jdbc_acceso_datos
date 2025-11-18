@@ -6,6 +6,7 @@ package com.mycompany.appdesktop.Formularios;
 
 import java.awt.Color;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 /**
@@ -31,7 +32,7 @@ public class PFormularioProductos extends javax.swing.JPanel {
     private void initComponents() {
         java.awt.GridBagConstraints gridBagConstraints;
 
-        jPanel1 = new javax.swing.JPanel();
+        pnlProductos = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         txtNombre = new javax.swing.JTextField();
         txtCategoria = new javax.swing.JTextField();
@@ -46,13 +47,13 @@ public class PFormularioProductos extends javax.swing.JPanel {
 
         setPreferredSize(new java.awt.Dimension(600, 446));
 
-        jPanel1.setLayout(new java.awt.GridBagLayout());
+        pnlProductos.setLayout(new java.awt.GridBagLayout());
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel1.setText("Productos");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.insets = new java.awt.Insets(15, 15, 15, 15);
-        jPanel1.add(jLabel1, gridBagConstraints);
+        pnlProductos.add(jLabel1, gridBagConstraints);
 
         txtNombre.setFont(new java.awt.Font("Trebuchet MS", 0, 18)); // NOI18N
         txtNombre.setForeground(new java.awt.Color(120, 120, 120));
@@ -74,7 +75,7 @@ public class PFormularioProductos extends javax.swing.JPanel {
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.ipadx = 10;
         gridBagConstraints.insets = new java.awt.Insets(15, 15, 15, 15);
-        jPanel1.add(txtNombre, gridBagConstraints);
+        pnlProductos.add(txtNombre, gridBagConstraints);
 
         txtCategoria.setFont(new java.awt.Font("Trebuchet MS", 0, 18)); // NOI18N
         txtCategoria.setForeground(new java.awt.Color(120, 120, 120));
@@ -95,7 +96,7 @@ public class PFormularioProductos extends javax.swing.JPanel {
         gridBagConstraints.gridwidth = 3;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.insets = new java.awt.Insets(15, 15, 15, 15);
-        jPanel1.add(txtCategoria, gridBagConstraints);
+        pnlProductos.add(txtCategoria, gridBagConstraints);
 
         txtEstado.setFont(new java.awt.Font("Trebuchet MS", 0, 18)); // NOI18N
         txtEstado.setForeground(new java.awt.Color(120, 120, 120));
@@ -116,7 +117,7 @@ public class PFormularioProductos extends javax.swing.JPanel {
         gridBagConstraints.gridwidth = 3;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.insets = new java.awt.Insets(15, 15, 15, 15);
-        jPanel1.add(txtEstado, gridBagConstraints);
+        pnlProductos.add(txtEstado, gridBagConstraints);
 
         btnGuardar.setBackground(new java.awt.Color(102, 255, 102));
         btnGuardar.setFont(new java.awt.Font("Trebuchet MS", 0, 24)); // NOI18N
@@ -131,17 +132,22 @@ public class PFormularioProductos extends javax.swing.JPanel {
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 7;
         gridBagConstraints.insets = new java.awt.Insets(15, 15, 15, 15);
-        jPanel1.add(btnGuardar, gridBagConstraints);
+        pnlProductos.add(btnGuardar, gridBagConstraints);
 
         btnCancelar.setBackground(new java.awt.Color(255, 102, 102));
         btnCancelar.setFont(new java.awt.Font("Trebuchet MS", 0, 24)); // NOI18N
         btnCancelar.setText("Cancelar");
         btnCancelar.setPreferredSize(new java.awt.Dimension(124, 45));
+        btnCancelar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCancelarActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 7;
         gridBagConstraints.insets = new java.awt.Insets(15, 15, 15, 15);
-        jPanel1.add(btnCancelar, gridBagConstraints);
+        pnlProductos.add(btnCancelar, gridBagConstraints);
 
         btnModificar.setBackground(new java.awt.Color(153, 204, 255));
         btnModificar.setFont(new java.awt.Font("Trebuchet MS", 0, 24)); // NOI18N
@@ -151,7 +157,7 @@ public class PFormularioProductos extends javax.swing.JPanel {
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 7;
         gridBagConstraints.insets = new java.awt.Insets(15, 15, 15, 15);
-        jPanel1.add(btnModificar, gridBagConstraints);
+        pnlProductos.add(btnModificar, gridBagConstraints);
 
         txtAcciones.setFont(new java.awt.Font("Trebuchet MS", 0, 14)); // NOI18N
         txtAcciones.setForeground(new java.awt.Color(120, 120, 120));
@@ -171,7 +177,7 @@ public class PFormularioProductos extends javax.swing.JPanel {
         gridBagConstraints.gridy = 6;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.insets = new java.awt.Insets(15, 15, 15, 15);
-        jPanel1.add(txtAcciones, gridBagConstraints);
+        pnlProductos.add(txtAcciones, gridBagConstraints);
 
         chkValidar.setFont(new java.awt.Font("Trebuchet MS", 0, 14)); // NOI18N
         chkValidar.setText("Validar 18 años");
@@ -179,7 +185,7 @@ public class PFormularioProductos extends javax.swing.JPanel {
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 6;
         gridBagConstraints.gridwidth = 2;
-        jPanel1.add(chkValidar, gridBagConstraints);
+        pnlProductos.add(chkValidar, gridBagConstraints);
 
         frmPrecio.setBorder(javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true), javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true), javax.swing.BorderFactory.createEmptyBorder(1, 8, 1, 1))));
         frmPrecio.setForeground(new java.awt.Color(120, 120, 120));
@@ -199,7 +205,7 @@ public class PFormularioProductos extends javax.swing.JPanel {
         gridBagConstraints.gridwidth = 3;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.insets = new java.awt.Insets(15, 15, 15, 15);
-        jPanel1.add(frmPrecio, gridBagConstraints);
+        pnlProductos.add(frmPrecio, gridBagConstraints);
 
         frmStock.setBorder(javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 2, true), javax.swing.BorderFactory.createEmptyBorder(1, 8, 1, 1)));
         frmStock.setForeground(new java.awt.Color(120, 120, 120));
@@ -218,19 +224,17 @@ public class PFormularioProductos extends javax.swing.JPanel {
         gridBagConstraints.gridwidth = 3;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.insets = new java.awt.Insets(15, 15, 15, 15);
-        jPanel1.add(frmStock, gridBagConstraints);
+        pnlProductos.add(frmStock, gridBagConstraints);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(pnlProductos, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 502, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 467, Short.MAX_VALUE)
-                .addContainerGap())
+            .addComponent(pnlProductos, javax.swing.GroupLayout.DEFAULT_SIZE, 634, Short.MAX_VALUE)
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -360,6 +364,15 @@ public class PFormularioProductos extends javax.swing.JPanel {
         }
     }//GEN-LAST:event_frmStockFocusGained
 
+    private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
+        // TODO add your handling code here:
+        
+
+    
+
+        
+    }//GEN-LAST:event_btnCancelarActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCancelar;
@@ -369,7 +382,7 @@ public class PFormularioProductos extends javax.swing.JPanel {
     private javax.swing.JFormattedTextField frmPrecio;
     private javax.swing.JFormattedTextField frmStock;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel pnlProductos;
     private javax.swing.JTextField txtAcciones;
     private javax.swing.JTextField txtCategoria;
     private javax.swing.JTextField txtEstado;
@@ -398,4 +411,6 @@ public class PFormularioProductos extends javax.swing.JPanel {
         }
         
     }
+    
+
 }
