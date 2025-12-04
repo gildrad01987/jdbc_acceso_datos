@@ -16,6 +16,7 @@ public class Productos {
     private double precio;
     private String estado;
     private String acciones;
+    
 
     public Productos() {
     }

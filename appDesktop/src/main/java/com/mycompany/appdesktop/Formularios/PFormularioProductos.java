@@ -4,7 +4,12 @@
  */
 package com.mycompany.appdesktop.Formularios;
 
+import com.mycompany.appdesktop.bbdd.ConexionBD;
+import com.mycompany.appdesktop.bbdd.Productos;
 import java.awt.Color;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
@@ -14,6 +19,7 @@ import javax.swing.JTextField;
  * @author MEDAC
  */
 public class PFormularioProductos extends javax.swing.JPanel {
+    private Productos producto;
 
     /**
      * Creates new form PFormularioProductos
@@ -234,13 +240,13 @@ public class PFormularioProductos extends javax.swing.JPanel {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(pnlProductos, javax.swing.GroupLayout.DEFAULT_SIZE, 634, Short.MAX_VALUE)
+            .addComponent(pnlProductos, javax.swing.GroupLayout.DEFAULT_SIZE, 467, Short.MAX_VALUE)
         );
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
         // TODO add your handling code here:
-        capturarDatos();
+        guardarProducto();
     }//GEN-LAST:event_btnGuardarActionPerformed
 
     private void txtNombreFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtNombreFocusGained
@@ -395,10 +401,63 @@ public class PFormularioProductos extends javax.swing.JPanel {
     
 
     
-    private void capturarDatos() {
+    private Productos capturarDatos() {
+        
+        String nombre = txtNombre.getText();
+        String categoria = txtCategoria.getText();
+        int stock = Integer.parseInt(frmStock.getText().trim());
+        double precio = Double.parseDouble(frmPrecio.getText().trim());
+        String estado = txtEstado.getText();
+        String acciones = txtAcciones.getText();
+        String validar = "N";
+        if(chkValidar.isSelected()){
+            validar = "Y";
+            
+        }
+        
+       Productos p = new Productos (nombre, categoria, stock, precio, estado, acciones);
+       return p;
+    }
+    
+    private void guardarProducto (){
+        
+        if (validarFormulario()) {
+            producto = capturarDatos();
+             String sql = "INSERT INTO productos (nombre, categoria, stock, precio, acciones) VALUES (?, ?, ?, ?, ?)";
+             
+          try (Connection conn = ConexionBD.getConexion();
+               PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+              pstmt.setString(1, producto.getNombre());
+              pstmt.setString(2, producto.getCategoria());
+              pstmt.setInt(3, producto.getStock());
+              pstmt.setDouble(4, producto.getPrecio());
+              pstmt.setString(5, producto.getAcciones());
+
+              int filasAfectadas = pstmt.executeUpdate();
+
+              if (filasAfectadas > 0) {
+                  JOptionPane.showMessageDialog(this,"Creacion Correcta"," Se creó correctamente el producto",JOptionPane.INFORMATION_MESSAGE);
+                  System.out.println("✅ Registro guardado correctamente."+producto.getNombre());
+                  
+              } else {
+                  System.out.println("⚠️ No se guardó el registro.");
+              }
+
+          } catch (SQLException ex) {
+              System.out.println("❌ Fallo en consulta BD: " + ex.getMessage());
+          }
+
+        }
         
         
-        if(campoVacio(txtNombre, "Nombre del producto") ||
+    }
+    
+    
+    private boolean validarFormulario (){
+        
+        
+                if(campoVacio(txtNombre, "Nombre del producto") ||
                 campoVacio(txtCategoria, "Categoria") ||
                 campoVacio(frmStock, "Stock") ||
                 campoVacio(frmPrecio, "Precio") ||
@@ -407,8 +466,11 @@ public class PFormularioProductos extends javax.swing.JPanel {
             
             JOptionPane.showMessageDialog(this, "Campos vacios, por favor, rellena los campos", "Campos vacios", JOptionPane.WARNING_MESSAGE);
             
+            return false;
             
-        }
+        }else{
+                return true;   
+                }
         
     }
     
